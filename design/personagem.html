@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberDeck — home com a máscara</title>
+<style>
+  :root{--fundo:#0b0b0d;--painel:#161618;--painel2:#1c1c1f;--borda:#2a2a2e;
+    --texto:#f2ede8;--mudo:#8c8c92;--apagado:#55555b;--red:#cf3540;--alert:#ff3b47}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0f0f11;color:var(--texto);font-family:"Inter",system-ui,"Segoe UI",sans-serif;
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:14px;
+    padding:22px 16px 60px;background-image:radial-gradient(900px 440px at 50% -12%,#1a1416,#0f0f11 62%)}
+  h1{font-size:15px;letter-spacing:3px;font-weight:600;color:#cdc8c3}h1 b{color:var(--red)}
+  .sub{color:var(--mudo);font-size:12px;max-width:560px;text-align:center;line-height:1.5}
+  .ctl{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:720px}
+  .ctl span{color:var(--mudo);font-size:11px;letter-spacing:1px}
+  button{font-family:inherit;background:#1a1a1d;color:var(--mudo);border:1px solid #2e2e33;
+    padding:6px 11px;font-size:11px;cursor:pointer;border-radius:7px}
+  button:hover{color:var(--texto)}button.on{background:var(--texto);color:#111;border-color:var(--texto);font-weight:600}
+  .bezel{background:linear-gradient(#1d1d20,#101012);padding:12px;border-radius:14px;border:1px solid #2b2b30;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+  .scr{width:320px;height:240px;background:var(--fundo);position:relative;overflow:hidden;transform-origin:top left;border:1px solid #1a1a1d;user-select:none}
+  .wrap{width:704px;height:528px}
+  /* herói / personagem */
+  .hero{position:absolute;left:0;top:0;width:150px;height:240px;overflow:hidden;
+    display:flex;align-items:center;justify-content:center}
+  .stage{overflow:hidden;position:relative}
+  .stage img{image-rendering:pixelated;display:block}
+  .bat2{position:absolute;right:7px;top:6px;font-size:10px;color:var(--mudo);z-index:2}.bat2 b{color:var(--texto)}
+  /* cartões */
+  .t{position:absolute;background:var(--painel);border:1px solid var(--borda);border-radius:6px;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 8px 0 10px;cursor:pointer;transition:.1s}
+  .t::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red);opacity:.7}
+  .t:hover{background:var(--painel2);border-color:#3a3a40}
+  .t svg{width:15px;height:15px;color:var(--texto);opacity:.92}
+  .t .nm{font-size:11px;font-weight:600;margin-top:2px}.t .st{font-size:7.5px;color:var(--mudo)}
+  @keyframes sheet{from{transform:translateX(0)}to{transform:translateX(var(--shift))}}
+</style>
+</head>
+<body>
+  <h1>CYBER<b>DECK</b> · home com a máscara (herói à esquerda)</h1>
+  <p class="sub">A máscara animada na lateral + os 6 cartões. Troque o estado da máscara pra ver as animações que você gerou. É o layout que acomoda o retrato (a faixa do B deixaria ela minúscula).</p>
+  <div class="ctl">
+    <span>máscara</span>
+    <button data-a="respira" class="on">Respira</button>
+    <button data-a="pisca">Pisca</button>
+    <button data-a="olha">Olha</button>
+    <button data-a="cochila">Cochila</button>
+    <button data-a="hackeia">Hackeia</button>
+    <button data-a="fumaca">Fumaça</button>
+    <button data-a="filtro">Filtro</button>
+    <button data-a="falha">Falha</button>
+  </div>
+  <div class="ctl"><span>escala</span>
+    <button data-s="1">1×</button><button data-s="2" class="on">2×</button><button data-s="2.2">2,2×</button></div>
+  <div class="bezel"><div class="wrap"><div class="scr" id="scr"></div></div></div>
+
+<script>
+const I={
+ wifi:'<path d="M3 8 Q11 -1 19 8"/><path d="M6 11 Q11 5 16 11"/><path d="M9 14 Q11 11 13 14"/><circle cx="11" cy="16.5" r="1.3" fill="currentColor" stroke="none"/>',
+ bt:'<path d="M8 4 L14 9 L8 14 L8 2 L14 17 L8 22"/>',
+ nfc:'<rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="M12 8 q4 0 4 3.5"/><path d="M12 6 q6 0 6 5.5"/>',
+ ir:'<rect x="3.5" y="2.5" width="8" height="17" rx="2"/><circle cx="7.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><path d="M15 7 q2.5 4 0 8"/><path d="M18 5 q4.5 6 0 12"/>',
+ usb:'<circle cx="11" cy="4" r="2"/><path d="M11 6 V20"/><path d="M11 14 L6 10 V13"/><path d="M11 11 L16 7"/><rect x="14" y="4.5" width="5" height="4" rx="1"/>',
+ aj:'<circle cx="11" cy="11" r="3.4"/><path d="M11 2 V4.5 M11 17.5 V20 M2 11 H4.5 M17.5 11 H20 M4.6 4.6 L6.4 6.4 M15.6 15.6 L17.4 17.4 M17.4 4.6 L15.6 6.4 M6.4 15.6 L4.6 17.4"/>'
+};
+const sv=k=>`<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const HOME=[['wifi','Wi-Fi','2,4 GHz'],['bt','Bluetooth','BLE 5.0'],['nfc','NFC','13,56 MHz'],
+            ['ir','IR','infra'],['usb','USB','pendrive'],['aj','Ajustes','sistema']];
+// folha: arquivo, largura natural, nº frames, ms/frame (altura sempre 160)
+const A={respira:['respira_32.png',4212,32,80],pisca:['pisca_32.png',4212,32,80],
+  olha:['olha_32.png',4212,32,80],cochila:['cochila_64.png',8424,64,80],
+  hackeia:['hackeia_64.png',8424,64,80],fumaca:['fumaca_32.png',4212,32,80],
+  filtro:['filtro_32.png',4212,32,80],falha:['falha_32.png',4212,32,80]};
+const scr=document.getElementById('scr');
+function render(){
+  let h=`<div class="hero"><div class="stage"><img id="mask"></div></div><div class="bat2"><b>82%</b></div>`;
+  const X=[156,234],W=76,Y=[8,82,156],Hh=70;
+  HOME.forEach((t,i)=>{h+=`<div class="t" style="left:${X[i%2]}px;top:${Y[(i/2)|0]}px;width:${W}px;height:${Hh}px">
+    <span>${sv(t[0])}</span><div class="nm">${t[1]}</div><div class="st">${t[2]}</div></div>`;});
+  scr.innerHTML=h;
+}
+const DW=150;
+function play(name){
+  const [file,w,n,ms]=A[name];const fw=w/n;const scale=DW/fw;const dh=160*scale;const iw=w*scale;
+  const stage=scr.querySelector('.stage'),img=scr.querySelector('#mask');
+  stage.style.width=DW+'px';stage.style.height=dh+'px';
+  img.style.animation='none';img.src='personagem/'+file;
+  img.style.width=iw+'px';img.style.height=dh+'px';
+  img.style.setProperty('--shift',`-${iw}px`);
+  void img.offsetWidth;
+  img.style.animation=`sheet ${n*ms}ms steps(${n}) infinite`;
+}
+let scale=2;function ap(){scr.style.transform=`scale(${scale})`;scr.parentElement.style.width=(320*scale)+'px';scr.parentElement.style.height=(240*scale)+'px';}
+render();play('respira');ap();
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-a]').forEach(x=>x.classList.remove('on'));b.classList.add('on');play(b.dataset.a);});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-s]').forEach(x=>x.classList.remove('on'));b.classList.add('on');scale=parseFloat(b.dataset.s);ap();});
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+[
+  {"id": "google", "nome": "Google", "arquivo": "paineis_sociais/google.html"},
+  {"id": "instagram", "nome": "Instagram", "arquivo": "paineis_sociais/instagram.html"},
+  {"id": "facebook", "nome": "Facebook", "arquivo": "paineis_sociais/facebook.html"},
+  {"id": "microsoft", "nome": "Microsoft", "arquivo": "paineis_sociais/microsoft.html"}
+]

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fazer login – Google</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));background:#fff;color:#1f1f1f;font:15px/1.5 "Google Sans","Product Sans",Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.rede{margin:0 0 14px;color:#444746;font-size:12px;text-align:center;max-width:100%;overflow-wrap:anywhere}
+.card{width:100%;max-width:420px;background:#fff;border:1px solid #dadce0;border-radius:28px;padding:32px 32px 28px}
+.logo{display:block;width:74px;height:auto;margin:0 0 18px}
+h1{margin:0 0 8px;color:#1f1f1f;font-size:24px;font-weight:400;letter-spacing:-.2px;line-height:1.3}
+.sub{margin:0 0 28px;color:#1f1f1f;font-size:16px;line-height:1.45}
+.campo{position:relative;margin-bottom:18px}
+input{width:100%;height:56px;padding:0 14px;border:1px solid #747775;border-radius:4px;background:transparent;color:#1f1f1f;font:16px/1.5 "Google Sans","Product Sans",Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;outline:none;transition:border-color 140ms ease,box-shadow 140ms ease}
+input:focus{border-color:#0b57d0;box-shadow:inset 0 0 0 1px #0b57d0}
+label{position:absolute;left:10px;top:16px;padding:0 4px;background:#fff;color:#444746;font-size:16px;line-height:24px;pointer-events:none;transition:top 140ms ease,font-size 140ms ease,color 140ms ease}
+input:focus+label,input:not(:placeholder-shown)+label{top:-12px;font-size:12px;line-height:16px}
+input:focus+label{color:#0b57d0}
+.esqueceu{display:inline-block;margin:0 0 22px;color:#0b57d0;font-size:14px;font-weight:500;text-decoration:none;border-radius:8px}
+.acoes{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:28px}
+.criar{color:#0b57d0;font-size:14px;font-weight:500;text-decoration:none;padding:10px 12px;margin-left:-12px;border-radius:20px}
+button{min-width:88px;height:40px;padding:0 24px;border:0;border-radius:20px;background:#0b57d0;color:#fff;font:500 14px/1 "Google Sans","Product Sans",Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;transition:background 140ms ease,opacity 140ms ease}
+button:active{background:#0842a0}
+button[aria-busy=true]{opacity:.65;pointer-events:none}
+.rodape{width:100%;max-width:420px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding:0 4px;color:#444746;font-size:12px}
+.rodape .idioma{display:inline-flex;align-items:center;gap:8px;color:#1f1f1f}
+.rodape .idioma::after{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #444746}
+.rodape nav{display:flex;align-items:center;gap:18px;white-space:nowrap}
+.rodape a{color:#444746;text-decoration:none}
+@media (max-width:420px){
+  .card{padding:28px 24px 24px;border-radius:24px}
+  .rodape{flex-direction:column;align-items:flex-start;gap:10px}
+  .rodape nav{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<body>
+<div class="rede">Rede: <b>MinhaRede_2</b></div>
+<main class="card">
+  <svg class="logo" viewBox="0 0 272 92" role="img" aria-label="Google"><path fill="#EA4335" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18C71.25 34.32 81.24 25 93.5 25s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/><path fill="#FBBC05" d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.32 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/><path fill="#4285F4" d="M209.75 26.34v39.82c0 16.38-9.66 23.07-21.08 23.07-10.75 0-17.22-7.19-19.66-13.07l8.48-3.53c1.51 3.61 5.21 7.87 11.17 7.87 7.31 0 11.84-4.51 11.84-13v-3.19h-.34c-2.18 2.69-6.38 5.04-11.68 5.04-11.09 0-21.25-9.66-21.25-22.09 0-12.52 10.16-22.26 21.25-22.26 5.29 0 9.49 2.35 11.68 4.96h.34v-3.61h9.25zm-8.56 20.92c0-7.81-5.21-13.52-11.84-13.52-6.72 0-12.35 5.71-12.35 13.52 0 7.73 5.63 13.36 12.35 13.36 6.63 0 11.84-5.63 11.84-13.36z"/><path fill="#34A853" d="M225 3v65h-9.5V3h9.5z"/><path fill="#EA4335" d="M262.02 54.48l7.56 5.04c-2.44 3.61-8.32 9.83-18.48 9.83-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.98 14.11l1.01 2.52-29.65 12.28c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 10.92-6.14zm-23.27-7.98l19.82-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.95 0-11.84 4.37-11.59 12.93z"/><path fill="#4285F4" d="M35.29 41.41V32H67c.31 1.64.47 3.58.47 5.68 0 7.06-1.93 15.79-8.15 22.01-6.05 6.3-13.78 9.66-24.02 9.66C16.32 69.35.36 53.89.36 34.91.36 15.93 16.32.47 35.3.47c10.5 0 17.98 4.12 23.6 9.49l-6.64 6.64c-4.03-3.78-9.49-6.72-16.97-6.72-13.86 0-24.7 11.17-24.7 25.03 0 13.86 10.84 25.03 24.7 25.03 8.99 0 14.11-3.61 17.39-6.89 2.66-2.66 4.41-6.46 5.1-11.65l-22.49.01z"/></svg>
+  <h1>Fazer login</h1>
+  <p class="sub">Use sua Conta do Google</p>
+  <form method="post" action="/google" onsubmit="this.querySelector('button').setAttribute('aria-busy','true')">
+    <div class="campo"><input id="u" name="u" type="text" inputmode="email" autocomplete="username" placeholder=" " required autocapitalize="off" autocorrect="off" spellcheck="false"><label for="u">E-mail ou telefone</label></div>
+    <div class="campo"><input id="password" name="password" type="password" autocomplete="current-password" placeholder=" " required autocapitalize="off" spellcheck="false"><label for="password">Senha</label></div>
+    <a class="esqueceu" href="#" onclick="return false">Esqueceu sua senha?</a>
+    <div class="acoes">
+      <a class="criar" href="#" onclick="return false">Criar conta</a>
+      <button type="submit">Entrar</button>
+    </div>
+  </form>
+</main>
+<footer class="rodape">
+  <span class="idioma">Português (Brasil)</span>
+  <nav><a href="#" onclick="return false">Ajuda</a><a href="#" onclick="return false">Privacidade</a><a href="#" onclick="return false">Termos</a></nav>
+</footer>
+</body>
+</html>

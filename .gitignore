@@ -1,0 +1,15 @@
+# Artefatos de build do firmware (PlatformIO) - ~102 MB, regenerado por build
+firmware/.pio/
+
+# Caches do Python
+__pycache__/
+*.pyc
+
+# index.html e gerado por build.sh a partir de shell/ + parts/ (ver NOTAS.md:
+# "nunca editar index.html direto"). So ignora o da raiz, nao de subpastas.
+/index.html
+
+# NOTA: os headers gerados firmware/src/graficos.h, olho_sprites.h e
+# portal_gerado.h NAO sao ignorados de proposito. Regenera-los exige
+# fontes/assets que podem nao estar presentes, e eles sao parte compilavel
+# do firmware; por isso ficam versionados.

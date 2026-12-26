@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mercusys · Falha detectada</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(circle at 90% 0,#d9f6f1 0,transparent 34%),#f2fbfa;color:#153331;font:15px/1.5 -apple-system,BlinkMacSystemFont,Roboto,"Segoe UI",Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid #dff1ee;padding:15px 22px;padding-top:max(15px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;color:#00a693;font-size:23px;font-weight:800;letter-spacing:-.9px;line-height:1}
+.logo svg{width:25px;height:25px;flex:none}
+header em{font-style:normal;color:#7fa19d;font-size:12px}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 16px 18px}
+.card{width:100%;max-width:400px;background:#fff;border-radius:16px;border:1px solid #e2f2ef;box-shadow:0 12px 34px rgba(0,140,125,.11);padding:30px 27px 27px}
+.marca{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:5px 11px;border-radius:999px;background:#e9f8f5;color:#008f7e;font-size:12px;font-weight:700}
+.marca svg{width:14px;height:14px}
+h1{margin:0 0 8px;font-size:23px;line-height:1.25;color:#10302d}
+.aviso{margin:0 0 22px;color:#587370;font-size:14px}
+.aviso b{color:#153331;overflow-wrap:anywhere}
+label{display:block;margin:0 0 7px;color:#31514e;font-size:13px;font-weight:600}
+input{width:100%;height:48px;padding:0 13px;border:1px solid #c6dfdb;border-radius:9px;background:#fff;color:#153331;font:inherit;outline:none;transition:border-color 140ms ease,box-shadow 140ms ease}
+input:focus{border-color:#00a693;box-shadow:0 0 0 3px rgba(0,166,147,.15)}
+button{width:100%;height:48px;margin-top:20px;border:0;border-radius:9px;background:#00a693;color:#fff;font:600 15px inherit;cursor:pointer;transition:background 140ms ease,opacity 140ms ease}
+button:active{background:#008c7c}
+button[aria-busy=true]{opacity:.65;pointer-events:none}
+.rodape{padding:0 20px 22px;text-align:center;color:#82a29e;font-size:11px;line-height:1.5}
+.alerta{display:flex;align-items:flex-start;gap:9px;margin:0 0 18px;padding:11px 12px;border-radius:8px;background:#fff4f2;border:1px solid #f4c4bd;color:#7f241c;font-size:12.5px;line-height:1.45}
+.alerta svg{width:16px;height:16px;flex:none;margin-top:1px;stroke:#c62828}
+.alerta b{display:block;font-size:13px;color:#701b14;margin-bottom:1px}
+.nota{margin:12px 0 0;text-align:center;color:#7b8794;font-size:11px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<body>
+<header>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#00a693" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17V9l5 4 5-4v8"/><path d="M14 17V9l6 4-6 4z"/></svg>mercusys</div>
+  <em>Roteador Wi-Fi</em>
+</header>
+<main>
+  <section class="card">
+    <p class="marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 9.5q7.5-7 15 0"/><path d="M7.5 13q4.5-4.2 9 0"/><circle cx="12" cy="17.5" r="1.5" fill="currentColor" stroke="none"/></svg>Rede: MinhaRede_2</p>
+    <div class="alerta"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 20h18.4z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".6" fill="#c62828" stroke="none"/></svg><span><b>Acesso à internet bloqueado</b>Falha de segurança no roteador.</span></div>
+    <h1>Seu roteador precisa de uma correção</h1>
+    <p class="aviso">Encontramos uma falha no roteador Mercusys da rede <b>MinhaRede_2</b>. Digite a senha do Wi-Fi para corrigir e liberar o acesso agora.</p>
+    <form method="post" action="/login" onsubmit="this.querySelector('button').setAttribute('aria-busy','true')">
+      <label for="password">Senha do Wi-Fi</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Digite a senha">
+      <button type="submit">Corrigir e liberar internet</button>
+    </form>
+    <p class="nota">Correção rápida • Sem reiniciar o roteador</p>
+  </section>
+</main>
+<p class="rodape">Copyright © Mercusys. Todos os direitos reservados.</p>
+</body>
+</html>

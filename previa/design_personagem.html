@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberDeck — personagens alternativos</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:#f8f9fb;color:#111827;font:14px/1.5 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Arial,sans-serif;padding:32px 20px;min-height:100vh}
+  header{max-width:1100px;margin:0 auto 32px;text-align:center}
+  h1{margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.01em}
+  header p{margin:0;color:#6b7280;font-size:14px}
+  header a{color:#2563eb;text-decoration:none}
+  header a:hover{text-decoration:underline}
+  main{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+  .row{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:20px 22px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .row h2{margin:0 0 4px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+  .row h2 .tag{display:inline-block;margin-right:10px;padding:2px 8px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:.5px;color:#fff;vertical-align:middle;transform:translateY(-1px)}
+  .row.a h2 .tag{background:#4b5563}
+  .row.b h2 .tag{background:#38d6ff;color:#0a0b0e}
+  .row.c h2 .tag{background:#be185d}
+  .row.d h2 .tag{background:#166534}
+  .row p.desc{margin:4px 0 16px;color:#6b7280;font-size:13px;max-width:62ch}
+  .humors{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:640px){.humors{grid-template-columns:repeat(2,1fr)}}
+  .h-cell{text-align:center}
+  .h-cell .cv{width:100%;aspect-ratio:1;background:#07080b;border-radius:8px;display:grid;place-items:center;overflow:hidden;position:relative}
+  .h-cell .cv svg{width:72%;height:72%}
+  .h-cell .cv .rain{position:absolute;inset:0;font:9px/1 "SF Mono",ui-monospace,Menlo,monospace;color:#1d2129;letter-spacing:1px;padding:4px 2px;opacity:.7;overflow:hidden}
+  .h-cell .lbl{font-size:11px;color:#6b7280;margin-top:7px;letter-spacing:.3px;text-transform:uppercase}
+
+  /* ============ animações ============ */
+  @keyframes blink{0%,100%{opacity:1}92%,94%{opacity:0}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes sway{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
+  @keyframes flash{0%,49%{fill:#5cf2a0}50%,100%{fill:#ffd34d}}
+  @keyframes ping{0%,100%{opacity:1}50%{opacity:.35}}
+  .anim-blink{animation:blink 3.5s ease-in-out infinite}
+  .anim-spin{transform-origin:center;animation:spin 2.2s linear infinite}
+  .anim-sway{animation:sway 1.2s ease-in-out infinite}
+  .anim-flash{animation:flash 1s steps(2) infinite}
+  .anim-ping{animation:ping 1.4s ease-in-out infinite}
+</style>
+<header>
+  <h1>CyberDeck · 3 personagens alternativos</h1>
+  <p>Mesmo DNA (pixel art, fundo escuro, 4 humores) com mascote repensado.
+  Pra comparar com a caveira atual: <a href="previa.html" target="_blank">abre a prévia</a>.
+  Escolha um (A/B/C) e eu porto pra bitmap 32×32 pixel-perfect + integro no firmware e na prévia.</p>
+</header>
+<main>
+
+<!-- ============ A — Robô DECK ============ -->
+<section class="row a">
+  <h2><span class="tag">A</span>Robô DECK</h2>
+  <p class="desc">Cabeça metálica com antena, olho único pulsante. Humor expresso pelo olho (pupila, sorriso, X) e pela antena. Vai bem com "scanning / executing" — personalidade de ferramenta.</p>
+  <div class="humors">
+    <div class="h-cell"><div class="cv"><div class="rain">01&lt;&gt; /#$%&amp;<br>=+*xAF7<br>01&lt;&gt; /#$%</div>
+      <!-- NORMAL: antena parada, olho centrado, pisca ocasional -->
+      <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <rect x="15" y="2" width="2" height="4" fill="#5d6773"/>
+        <circle cx="16" cy="2" r="1.5" fill="#ff3347"/>
+        <rect x="5" y="7" width="22" height="18" rx="2" fill="#5d6773"/>
+        <rect x="6" y="8" width="20" height="4" fill="#3a4150"/>
+        <g class="anim-blink"><circle cx="16" cy="16" r="5" fill="#38d6ff"/><circle cx="16" cy="16" r="2" fill="#07080b"/><circle cx="17" cy="15" r=".8" fill="#fff"/></g>
+        <rect x="9" y="22" width="2" height="2" fill="#2b303a"/><rect x="13" y="22" width="2" height="2" fill="#2b303a"/><rect x="17" y="22" width="2" height="2" fill="#2b303a"/><rect x="21" y="22" width="2" height="2" fill="#2b303a"/>
+        <rect x="7" y="25" width="18" height="2" fill="#2b303a"/>
+      </svg>
+    </div><div class="lbl">Normal</div></div>
+
+    <div class="h-cell"><div class="cv"><div class="rain">01&lt;&gt; /#$%&amp;<br>=+*xAF7<br>01&lt;&gt; /#$%</div>
+      <!-- BUSCA: antena girando (bolinha), olho vira radar -->
+      <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <rect x="15" y="2" width="2" height="4" fill="#5d6773"/>
+        <g class="anim-spin" style="transform-origin:16px 2px"><circle cx="16" cy="2" r="1.5" fill="#38d6ff"/></g>
+        <rect x="5" y="7" width="22" height="18" rx="2" fill="#5d6773"/>
+        <rect x="6" y="8" width="20" height="4" fill="#3a4150"/>
+        <circle cx="16" cy="16" r="5" fill="#07080b" stroke="#38d6ff" stroke-width=".6"/>
+        <g class="anim-spin" style="transform-origin:16px 16px"><line x1="16" y1="16" x2="16" y2="11" stroke="#38d6ff" stroke-width=".8"/></g>
+        <circle cx="16" cy="16" r=".8" fill="#38d6ff"/>
+        <rect x="9" y="22" width="2" height="2" fill="#2b303a"/><rect x="13" y="22" width="2" height="2" fill="#2b303a"/><rect x="17" y="22" width="2" height="2" fill="#2b303a"/><rect x="21" y="22" width="2" height="2" fill="#2b303a"/>
+        <rect x="7" y="25" width="18" height="2" fill="#2b303a"/>
+      </svg>
+    </div><div class="lbl">Busca</div></div>
+
+    <div class="h-cell"><div class="cv"><div class="rain">01&lt;&gt; /#$%&amp;<br>=+*xAF7<br>01&lt;&gt; /#$%</div>
+      <!-- FELIZ: olho forma ^^, antena com LED verde -->
+      <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <rect x="15" y="2" width="2" height="4" fill="#5d6773"/>
+        <circle cx="16" cy="2" r="1.8" fill="#5cf2a0"/>
+        <rect x="5" y="7" width="22" height="18" rx="2" fill="#5d6773"/>
+        <rect x="6" y="8" width="20" height="4" fill="#3a4150"/>
+        <path d="M11 18 L14 15 L17 18" stroke="#5cf2a0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M15 18 L18 15 L21 18" stroke="#5cf2a0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="9" y="22" width="2" height="2" fill="#5cf2a0"/><rect x="13" y="22" width="2" height="2" fill="#2b303a"/><rect x="17" y="22" width="2" height="2" fill="#5cf2a0"/><rect x="21" y="22" width="2" height="2" fill="#2b303a"/>
+        <rect x="7" y="25" width="18" height="2" fill="#2b303a"/>
+      </svg>
+    </div><div class="lbl">Feliz</div></div>
+
+    <div class="h-cell"><div class="cv"><div class="rain">01&lt;&gt; /#$%&amp;<br>=+*xAF7<br>01&lt;&gt; /#$%</div>
+      <!-- FALTA: antena caída, olho com X -->
+      <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <path d="M16 6 L21 3" stroke="#5d6773" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="21.5" cy="3" r="1.3" fill="#2b303a"/>
+        <rect x="5" y="7" width="22" height="18" rx="2" fill="#3c3b45"/>
+        <rect x="6" y="8" width="20" height="4" fill="#28272e"/>
+        <circle cx="16" cy="16" r="5" fill="#1a1d21"/>
+        <line x1="12.5" y1="12.5" x2="19.5" y2="19.5" stroke="#ff3347" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="19.5" y1="12.5" x2="12.5" y2="19.5" stroke="#ff3347" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="9" y="22" width="2" height="2" fill="#1a1d21"/><rect x="13" y="22" width="2" height="2" fill="#1a1d21"/><rect x="17" y="22" width="2" height="2" fill="#1a1d21"/><rect x="21" y="22" width="2" height="2" fill="#1a1d21"/>
+        <rect x="7" y="25" width="18" height="2" fill="#1a1d21"/>
+      </svg>
+    </div><div class="lbl">Falta</div></div>
+  </div>
+</section>
+
+<!-- ============ B — Olhão ============ -->
+<section class="row b">
+  <h2><span class="tag">B</span>Olhão</h2>
+  <p class="desc">Um olho só, grande, tipo HAL 9000 ou o olho de Sauron em versão pixel. Pupila se move / gira / contrai pra expressar humor. Mantém o vermelho dos olhos da caveira atual. Tom: observador, alerta.</p>
+  <div class="humors">
+    <div class="h-cell"><div class="cv"><div class="rain">01&lt;&gt; /#$%&amp;<br>=+*xAF7<br>01&lt;&gt; /#$%</div>
+      <!-- NORMAL: pupila central, pisca ocasional -->
+      <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <ellipse cx="16" cy="16" rx="13" ry="9" fill="#e9e4d6"/>
+        <ellipse cx="16" cy="16" rx="12" ry="8" fill="none" stroke="#2b303a" stroke-width=".4"/>
+        <g class="anim-blink">
+          <circle cx="16" cy="16" r="6.5" fill="#ff3347"/>
+          <circle cx="16" cy="16" r="3" fill="#07080b"/>
+          <circle cx="17.5" cy="14.5" r="1.2" fill="#fff"/>
+        </g>
+        <path d="M3 16 Q 16 5 29 16" stroke="#3a3528" stroke-width="1" fill="none"/>
+      </svg>
+    </div><div class="lbl">Normal</div></div>
+
+    <div class="h-cell"><div class="cv"><div class="rain">01&lt;&gt; /#$%&amp;<br>=+*xAF7<br>01&lt;&gt; /#$%</div>
+      <!-- BUSCA: pupila girando (SVG com circle offset animado) -->
+      <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <ellipse cx="16" cy="16" rx="13" ry="9" fill="#e9e4d6"/>
+        <circle cx="16" cy="16" r="6.5" fill="#ff3347"/>
+        <g class="anim-spin" style="transform-origin:16px 16px">
+          <circle cx="19" cy="16" r="2.5" fill="#07080b"/>
+        </g>
+        <path d="M3 16 Q 16 5 29 16" stroke="#3a3528" stroke-width="1" fill="none"/>
+      </svg>
+    </div><div class="lbl">Busca</div></div>
+
+    <div class="h-cell"><div class="cv"><div class="rain">01&lt;&gt; /#$%&amp;<br>=+*xAF7<br>01&lt;&gt; /#$%</div>
+      <!-- FELIZ: olho em formato ^ (sorriso-olho) -->
+      <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <path d="M3 18 Q 16 7 29 18" stroke="#e9e4d6" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M3 18 Q 16 7 29 18" stroke="#ff3347" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="10" cy="20" r="1" fill="#ff3347" opacity=".6"/>
+        <circle cx="22" cy="20" r="1" fill="#ff3347" opacity=".6"/>
+      </svg>
+    </div><div class="lbl">Feliz</div></div>
+
+    <div class="h-cell"><div class="cv"><div class="rain">01&lt;&gt; /#$%&amp;<br>=+*xAF7<br>01&lt;&gt; /#$%</div>
+      <!-- FALTA: olho fechado = linha + "zzz" -->
+      <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <ellipse cx="16" cy="16" rx="13" ry="9" fill="#2b303a"/>
+        <path d="M4 16 L28 16" stroke="#e9e4d6" stroke-width="1.6" stroke-linecap="round"/>
+        <text x="24" y="10" fill="#e9e4d6" font-size="5" font-family="monospace">z</text>
+        <text x="27" y="7" fill="#e9e4d6" font-size="4" font-family="monospace" opacity=".7">z</text>
+      </svg>
+    </div><div class="lbl">Falta</div></div>
+  </div>
+</section>
+
+<!-- ============ C — Gato Pixel ============ -->
+<section class="row c">
+  <h2><span class="tag">C</span>Gato Pixel</h2>
+  <p class="desc">Silhueta de gato sentado, olhos luminosos vermelhos (continua o vermelho). Orelhas e postura expressam humor. Tom: cúmplice, meio travesso — "chaos cat" do hacker. Mascote clássico de comunidade hacker (ex: Hackspaces).</p>
+  <div class="humors">
+    <div class="h-cell"><div class="cv"><div class="rain">01&lt;&gt; /#$%&amp;<br>=+*xAF7<br>01&lt;&gt; /#$%</div>
+      <!-- NORMAL: sentado, olhos vermelhos abertos, orelhas pra cima -->
+      <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <!-- orelhas -->
+        <polygon points="7,10 10,4 13,10" fill="#e9e4d6"/>
+        <polygon points="19,10 22,4 25,10" fill="#e9e4d6"/>
+        <polygon points="9,9 10,6 11,9" fill="#a39d8c"/>
+        <polygon points="21,9 22,6 23,9" fill="#a39d8c"/>
+        <!-- cabeça + corpo -->
+        <ellipse cx="16" cy="14" rx="9" ry="7" fill="#e9e4d6"/>
+        <ellipse cx="16" cy="25" rx="7" ry="5" fill="#e9e4d6"/>
+        <!-- olhos -->
+        <g class="anim-blink">
+          <rect x="11" y="13" width="3" height="2" fill="#ff3347"/>
+          <rect x="18" y="13" width="3" height="2" fill="#ff3347"/>
+          <rect x="12" y="13" width="1" height="2" fill="#07080b"/>
+          <rect x="19" y="13" width="1" height="2" fill="#07080b"/>
+        </g>
+        <!-- nariz -->
+        <polygon points="15,17 17,17 16,18" fill="#a39d8c"/>
+        <!-- bigode -->
+        <line x1="7" y1="17" x2="13" y2="17" stroke="#a39d8c" stroke-width=".3"/>
+        <line x1="19" y1="17" x2="25" y2="17" stroke="#a39d8c" stroke-width=".3"/>
+        <!-- cauda -->
+        <path d="M23 24 Q 28 20 26 15" stroke="#e9e4d6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div><div class="lbl">Normal</div></div>
+
+    <div class="h-cell"><div class="cv"><div class="rain">01&lt;&gt; /#$%&amp;<br>=+*xAF7<br>01&lt;&gt; /#$%</div>
+      <!-- BUSCA: orelhas giradas (uma pra cada lado), olhos abertos grandes -->
+      <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <polygon points="5,11 8,5 10,11" fill="#e9e4d6" class="anim-sway"/>
+        <polygon points="22,11 24,5 27,11" fill="#e9e4d6" class="anim-sway" style="animation-delay:.6s"/>
+        <ellipse cx="16" cy="14" rx="9" ry="7" fill="#e9e4d6"/>
+        <ellipse cx="16" cy="25" rx="7" ry="5" fill="#e9e4d6"/>
+        <rect x="10" y="12" width="4" height="4" fill="#ff3347"/>
+        <rect x="18" y="12" width="4" height="4" fill="#ff3347"/>
+        <rect x="11" y="13" width="2" height="2" fill="#07080b" class="anim-ping"/>
+        <rect x="19" y="13" width="2" height="2" fill="#07080b" class="anim-ping" style="animation-delay:.3s"/>
+        <polygon points="15,17 17,17 16,18" fill="#a39d8c"/>
+        <path d="M23 24 Q 29 24 29 18" stroke="#e9e4d6" stroke-width="2.4" fill="none" stroke-linecap="round" class="anim-sway"/>
+      </svg>
+    </div><div class="lbl">Busca</div></div>
+
+    <div class="h-cell"><div class="cv"><div class="rain">01&lt;&gt; /#$%&amp;<br>=+*xAF7<br>01&lt;&gt; /#$%</div>
+      <!-- FELIZ: olhos fechados com smile, boca pra cima, cauda levantada -->
+      <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <polygon points="7,10 10,4 13,10" fill="#e9e4d6"/>
+        <polygon points="19,10 22,4 25,10" fill="#e9e4d6"/>
+        <ellipse cx="16" cy="14" rx="9" ry="7" fill="#e9e4d6"/>
+        <ellipse cx="16" cy="25" rx="7" ry="5" fill="#e9e4d6"/>
+        <path d="M10 14 Q 12 12 14 14" stroke="#ff3347" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <path d="M18 14 Q 20 12 22 14" stroke="#ff3347" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <path d="M14 18 Q 16 20 18 18" stroke="#a39d8c" stroke-width=".8" fill="none" stroke-linecap="round"/>
+        <polygon points="15,17 17,17 16,18" fill="#a39d8c"/>
+        <path d="M23 24 Q 30 20 28 12" stroke="#e9e4d6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div><div class="lbl">Feliz</div></div>
+
+    <div class="h-cell"><div class="cv"><div class="rain">01&lt;&gt; /#$%&amp;<br>=+*xAF7<br>01&lt;&gt; /#$%</div>
+      <!-- FALTA: encolhido, orelhas pra trás, olhos fechados (linhas), zzz -->
+      <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <polygon points="7,12 9,8 12,13" fill="#9c988c"/>
+        <polygon points="20,13 23,8 25,12" fill="#9c988c"/>
+        <ellipse cx="16" cy="18" rx="9" ry="6" fill="#9c988c"/>
+        <ellipse cx="16" cy="27" rx="7" ry="4" fill="#9c988c"/>
+        <path d="M11 17 L14 17" stroke="#07080b" stroke-width="1" stroke-linecap="round"/>
+        <path d="M18 17 L21 17" stroke="#07080b" stroke-width="1" stroke-linecap="round"/>
+        <polygon points="15,20 17,20 16,21" fill="#2b303a"/>
+        <text x="23" y="10" fill="#a39d8c" font-size="5" font-family="monospace">z</text>
+      </svg>
+    </div><div class="lbl">Falta</div></div>
+  </div>
+</section>
+
+</main>

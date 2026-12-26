@@ -1,0 +1,115 @@
+MILHAO|1
+P|Café|cafés|Café|8|b5713c|f2ede8|3a2010|.....o...o....../......o...o...../.....o...o....../......o...o...../................/.xxxxxxxxxxxx.../.############.../.##oooo######xx./.############.x./.###########+.x./.###########+xx./..#########+..../..#########+..../...#######+...../oooooooooooooo../.++++++++++++...
+P|Sorvete|sorvetes|Sorvete|12|f08ca8|fff3f0|b9803f|.....#####....../....#ooo###...../...#oo######..../...#o#######..../..###########.../..##########+.../...########+..../..xxxxxxxxxxx.../..x+x+x+x+x+x.../...x+x+x+x+x..../...xx+x+x+xx..../....x+x+x+x...../.....x+x+x....../.....xx+xx....../......x+x......./.......x........
+P|Flores|flores|Flores|20|f2699a|ffe08a|4e9a52|...##....##...../..#oo#..#oo#..../..#oo#..#oo#..../...##.##.##...../.....#oo#......./..x..#oo#..x..../..xx..##..xx..../...xx.xx.xx...../....xxxxxx....../.....xxxx......./....++++++....../...++++++++...../....++++++....../.....++++......./.....++++......./......++........
+P|Capa|capas|Capa de chuva|30|4c8fd6|cfe4fa|9a9aa2|.......xx......./.......##......./.....######...../...##oo######.../..##oo########../.##oo########+../.#o###########+./##############++/##.##.##.##.##.+/.......xx......./.......xx......./.......xx......./.......xx......./....x..xx......./....xxxx......../.....xx.........
+P|Livro|livros|Livro|45|3e7cb8|f7d774|ede4d0|................/..############../.#############../.##ooooooooo##../.##o#######o##../.##ooooooooo##../.#############../.#############../.####ooooo####../.#############../.#############../.#############../.+xxxxxxxxxxxx../.+xxxxxxxxxxxx../..++++++++++++../................
+P|Camiseta|camisetas|Camiseta|60|d6414d|f7d774|7a1a24|................/...##.....##..../..####xxx####.../.#############../###############./###############./##+#########+##./...####o####..../...###ooo###..../...##ooooo##..../...###ooo###..../...##o###o##..../...#########..../...#########..../...+++++++++..../................
+P|Brinquedo|brinquedos|Brinquedo|90|b57a45|e8c79a|2a1a10|...##......##.../..####....####../..#oo######oo#../...##########.../...##x####x##.../...####oo####.../...###oxxo###.../....###oo###..../..############../.###+oooooo+###./.##.+oooooo+.##./....#oooooo#..../....########..../...####..####.../..#####..#####../..++++....++++..
+P|Fone|fones|Fone|140|8e6bd6|d8c9fa|9a9aa2|.....xxxxxx...../...xx......xx.../..x..........x../.x............x./.x............x./.x............x./x..............x/x##..........##x/###o........o###/###o........o###/###o........o###/###o........o###/###o........o###/+##o........o##+/.++..........++./................
+E|Estoque|Mais espaço para mercadoria.|45|5|0|b07b45|e0b070|6e4722|................/....########..../....#x####x#..../....##xxxx##..../....########..../....++++++++..../########.#######/#x####x#.#x###x#/##xxxx##.##xxx##/########.#######/#x####x#.#x###x#/##xxxx##.##xxx##/########.#######/++++++++.+++++++/................/................
+E|Placa|Mais fregueses veem você.|60|4|0|8a5a34|f7e3b0|5e3b20|................/.##############./.#oooooooooooo#./.#o##o##o##o#o#./.#oooooooooooo#./.#o#o###o##o#o#./.#oooooooooooo#./.##############./.++++++++++++++./.......xx......./.......xx......./.......xx......./.......xx......./.......xx......./......xxxx....../................
+E|Luzes|Fregueses pagam mais caro.|70|4|0|f7d048|fff8d8|9a9aa2|.....######...../...##oo#####..../..##oo#######.../..#oo########.../..#o#########.../..###########.../..###########.../...#########..../....#######...../.....#####....../.....xxxxx....../.....xxxxx....../.....xxxxx....../......xxx......./................/................
+E|Caderno|Anota preços e quem acerta as notícias.|50|2|0|3e7cb8|f2ede8|cf3540|..x.x.x.x.x.x.../..############../..#oooooooooo#../..#oooooooooo#../..#ooooooooxo#../..#oooooooxoo#../..#oooxooxooo#../..#ooxoxxoooo#../..#oxoooooooo#../..#oooooooooo#../..#o++++++ooo#../..#oooooooooo#../..#o++++ooooo#../..#oooooooooo#../..############../................
+E|Vitrine|Atrai muito mais fregueses.|450|4|1|d6414d|f7d774|c9cdd6|################/#oo##oo##oo##oo#/#oo##oo##oo##oo#/.#..##..##..##../.xxxxxxxxxxxxxx./.x++++++++++++x./.x+oo+++++++++x./.x+o++++oo++++x./.x+++++oooo+++x./.x++##++oo++++x./.x+####+oo+##+x./.x++##+oooo##+x./.xxxxxxxxxxxxxx./.x############x./.xxxxxxxxxxxxxx./................
+E|Moto|Missões pagam mais.|400|3|1|d6414d|f2ede8|8c8c98|................/..........xx..../...........xx.../.######...xx..../.#oooo#....xx.../.#oooo#....##.../.######xxx.###../..#########.##../..##########.#../.xxx#######xxx../xx.xx.###.xx.xx./x...x.....x...x./x.o.x.....x.o.x./x...x.....x...x./xx.xx.....xx.xx./.xxx.......xxx..
+E|Máquina|Fabrica camisetas de graça.|4000|4|2|9aa4b4|f2ede8|5a6474|......####....../..##..####..##../.####.####.####./..############../...##########.../...###xxxx###.../#####xx..xx#####/#####x....x#####/#####x....x#####/#####xx..xx#####/...###xxxx###.../...##########.../..############../.####.####.####./..##..####..##../......####......
+E|Caminhão|Traz fregueses de outras cidades.|3500|3|2|4c8fd6|f2ede8|8c8c98|................/................/##########....../#oooooooo#....../#oooooooo#.###../#oooooooo#.#xx#./#oooooooo#.#xx##/#oooooooo#.#####/##########.#####/################/++xxx+++++++xxx+/.xx+xx.....xx+xx/.x+++x.....x+++x/.xx+xx.....xx+xx/..xxx.......xxx./................
+F|Jornal|92|############/#..........#/#.####.###.#/#.####.....#/#.####.###.#/#..........#/#.########.#/#..........#/############/............
+F|Rádio|76|.........#../........#.../.......#..../############/#..........#/#.##.#.#.#.#/#.##.......#/#.....####.#/#..........#/############
+F|Vizinho|55|..##....###./.####..#####/.####..#####/..##....###./............/.####..#..../######....../######....../.####......./.#..#.......
+A|.......##......./......####....../.....######...../....########..../...##########.../..############../.##############./...##########.../...###....###.../...###....###.../...###....###.../...###....###...
+A|#.............../###............./..#............./..#############./...#.#.#.#.#.#../...###########../...#.#.#.#.#.#../....##########../....#.........../....###########./.....##....##.../.....##....##...
+A|.......##......./......####....../.....######...../....########..../...##########.../......####....../......####....../......####....../......####....../................/...##########.../...##########...
+A|...##.........../...#########..../...###########../...############./...###########../...#########..../...##.........../...##.........../...##.........../...##.........../...##.........../.######.........
+G|Dona Rita
+G|Seu Jorge
+G|Bia
+G|Professor Ivo
+G|Dra. Lúcia
+G|Tião
+G|Nina
+G|Padre Omar
+G|Chef Ana
+G|Beto
+L|Freguês paga mais que o mercado.
+L|Sem produto, o freguês vai embora.
+L|Produtos variados vendem para mais gente.
+L|Nem toda notícia muda os preços.
+L|Sábado e domingo passa mais gente.
+L|Chuva afasta os fregueses.
+L|Jornal, rádio e vizinho também erram.
+L|Quem paga aluguel, paga a cada 5 dias.
+N|Frente fria chega amanhã.|0+1-|2|1
+N|Termômetros vão despencar.|0+1-3+|1|1
+N|Onda de calor a caminho.|1+0-|2|2
+N|Praias devem lotar amanhã.|1+4-|1|2
+N|Temporal previsto para amanhã.|3+1-|1|3
+N|Nuvens carregadas no horizonte.|3+2-|2|3
+N|Tempo firme a semana toda.|3-1+|2|0
+N|Meteorologia cancela o alerta.|3-|1|0
+N|Escritórios fazem hora extra.|0+|1|-1
+N|Semana de provas na faculdade.|0+4+|2|-1
+N|Feriado prolongado vem aí.|0-6+|1|-1
+N|Geada destrói plantações no sul.|0+2+|3|-1
+N|Safra recorde no campo.|0-2-|2|-1
+N|Padaria nova dá brinde a todos.|0-|1|-1
+N|Médicos alertam sobre açúcar.|1-|2|-1
+N|Festa junina na escola.|1+6+|1|-1
+N|Ar do shopping quebrou.|1+|1|-1
+N|Falta leite nos mercados.|1+0+|2|-1
+N|Dia das Mães é amanhã.|2+4+|1|-1
+N|Casamento coletivo na praça.|2+|1|-1
+N|Muita gente apaixonada na cidade.|2+|2|-1
+N|Greve dos floristas acabou.|2-|1|-1
+N|Baile de formatura é amanhã.|2+5-|1|-1
+N|Pólen causa alergia em massa.|2-|2|-1
+N|Show ao ar livre com céu fechado.|3+5+|1|3
+N|Goteiras no terminal de ônibus.|3+|1|-1
+N|Prefeitura distribui guarda-chuvas.|3-|1|-1
+N|Autor famoso visita a cidade.|4+|1|-1
+N|Volta às aulas na segunda.|4+5+|2|-1
+N|Biblioteca doa parte do acervo.|4-|1|-1
+N|Série baseada em romance estreia.|4+|2|-1
+N|Internet grátis na praça.|4-7+|2|-1
+N|Final do campeonato é amanhã.|5+|1|-1
+N|Time da cidade foi eliminado.|5-|2|-1
+N|Turistas chegam de excursão.|5+0+|1|-1
+N|Brechó abre com tudo barato.|5-|1|-1
+N|Cantora lança turnê na cidade.|5+7+|2|-1
+N|Moda agora é usar terno.|5-2+|2|-1
+N|Dia das Crianças chegando.|6+1+|2|-1
+N|Desenho animado novo vira febre.|6+5+|2|-1
+N|Bonecos com defeito são recolhidos.|6-|2|-1
+N|Parque inaugura área infantil.|6+|1|-1
+N|Férias escolares acabaram.|6-4+|1|-1
+N|Aulas agora pelo computador.|7+4-|2|-1
+N|Navio com eletrônicos atrasou.|7+|3|-1
+N|Celular novo já vem com fone.|7-|2|-1
+N|Contêiner chega cheio ao porto.|7-6-|1|-1
+N|Obra barulhenta no centro.|7+|2|-1
+N|Loja grande liquida eletrônicos.|7-|1|-1
+N|Prefeito inaugura uma rotatória.||1|-1
+N|Gato resgatado de um telhado.||1|-1
+N|Novo sinal de trânsito na avenida.||1|-1
+N|Vizinho venceu o torneio de xadrez.||1|-1
+N|Eleição do síndico foi adiada.||1|-1
+N|Praça ganha um banco de madeira.||1|-1
+I|O fiscal pede para ver a licença.|Pagar a taxa|0|-20|0|0|0|0|0|0|Conversar|50|0|0|0|0|-45|0|0
+I|Um turista esqueceu a carteira aqui.|Devolver|60|35|0|0|0|0|0|0|Ficar com ela|40|50|0|0|0|-40|0|0
+I|O vizinho oferece dividir um anúncio.|Pagar metade|75|0|0|5|15|0|0|0|Recusar|0|0|0|0|0|0|0|0
+I|Entrou água no estoque.|Consertar já|0|-18|0|0|0|0|0|0|Deixar secar|50|0|0|0|0|0|3|0
+I|Um cliente quer comprar fiado.|Confiar|65|30|0|0|0|-20|0|0|Só à vista|0|5|0|0|0|0|0|0
+I|Uma influenciadora quer uma foto aqui.|Dar um brinde|70|0|0|6|10|0|0|0|Cobrar pela foto|0|12|0|0|0|0|0|0
+I|Greve de ônibus: a rua está vazia.|Vender na praça|55|28|0|0|0|-10|0|0|Esperar|0|0|0|-2|0|0|0|0
+I|Um golpista passou uma nota falsa.|Chamar a polícia|60|25|0|0|0|0|0|0|Deixar para lá|0|-8|0|0|0|0|0|0
+I|O fornecedor mandou uma caixa a mais.|Avisar|0|15|0|0|0|0|0|0|Ficar quieto|50|45|0|0|0|-30|0|0
+I|Seu primo quer ajudar por um dia.|Aceitar|55|0|0|5|0|0|2|0|Hoje não|0|0|0|0|0|0|0|0
+I|Um cachorro dorme na sua porta.|Adotar|80|0|0|4|8|-5|0|0|Espantar|0|0|0|-1|0|0|0|0
+I|Um concorrente abriu do outro lado.|Fazer promoção|0|0|0|5|18|0|0|0|Ignorar|50|0|0|0|0|0|0|-3
+I|Um poeta quer escrever na sua placa.|Deixar|60|0|0|4|0|0|0|-1|Recusar|0|0|0|0|0|0|0|0
+I|A luz da rua acabou.|Comprar velas|0|-10|0|2|0|0|0|0|Fechar mais cedo|0|0|0|-2|0|0|0|0
+I|Uma escola pede doação para a rifa.|Doar|0|-15|0|4|0|0|0|0|Agora não posso|0|0|0|0|0|0|0|0
+I|Um senhor vende bilhetes de loteria.|Comprar um|12|250|0|0|20|0|0|0|Rir e recusar|0|0|0|0|0|0|0|0
+I|A TV local quer entrevistar você.|Dar entrevista|70|0|0|7|0|0|0|-2|Fica para outro dia|0|0|0|0|0|0|0|0
+I|Ladrões rondam o bairro.|Pagar um vigia|0|-16|0|0|0|0|0|0|Arriscar|65|0|0|0|0|0|4|0

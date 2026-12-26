@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberDeck — 3 modelos de botão</title>
+<style>
+  :root{--bg:#f8f9fb;--fg:#111827;--fg2:#6b7280;--line:#e5e7eb;--ease:cubic-bezier(.23,1,.32,1);
+    --c-wifi:#38D6FF;--c-nfc:#B58CFF;--c-ir:#FF9A3D;--c-aj:#5CF2A0;
+    --bone:#E9E4D6;--bone-dim:#A39D8C;--mute:#9AA1AD;--dim:#4A505C;--panel:#14171D;--fundo:#07080B}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,system-ui,Arial,sans-serif;padding:32px 20px;min-height:100vh}
+  header{max-width:1280px;margin:0 auto 24px;text-align:center}
+  h1{margin:0 0 4px;font-size:22px;font-weight:600}
+  header p{margin:0;color:var(--fg2);font-size:13px}
+  .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1280px;margin:0 auto}
+  @media (max-width:1000px){.wall{grid-template-columns:1fr;max-width:460px}}
+  .col{display:flex;flex-direction:column;gap:12px}
+  .col h2{margin:0;font-size:15px;font-weight:600}
+  .col h2 .tag{display:inline-block;margin-right:8px;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:700;color:#fff;transform:translateY(-1px)}
+  .A h2 .tag{background:#111827}
+  .B h2 .tag{background:#1e40af}
+  .C h2 .tag{background:#be185d}
+  .col p.sub{margin:0;color:var(--fg2);font-size:12.5px;line-height:1.5}
+  .princ{margin:0;padding:8px 12px;background:rgba(17,24,39,.03);border-left:2px solid var(--fg);font-size:11.5px;color:var(--fg2);line-height:1.5;border-radius:0 6px 6px 0}
+  .lane{display:flex;flex-direction:column;gap:14px;align-items:center;padding-top:6px}
+  .lane .lbl{font-size:10.5px;color:var(--fg2);letter-spacing:.3px;text-transform:uppercase;align-self:flex-start;margin-left:8px}
+  /* "tela" simulada em 2x — mostra os botões em contexto */
+  .board{width:240px;background:var(--fundo);padding:16px 10px;border-radius:8px;color:var(--bone);font:11px/1.2 "SF Mono",ui-monospace,Menlo,monospace}
+  .grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .actions{display:flex;flex-direction:column;gap:7px;margin-top:0}
+  /* ícones comuns */
+  .icon-wifi,.icon-nfc,.icon-ir,.icon-aj{width:20px;height:20px}
+  .icon-wifi{fill:var(--c-wifi)}
+  .icon-nfc{stroke:var(--c-nfc);fill:none;stroke-width:1.5}
+  .icon-ir{stroke:var(--c-ir);fill:none;stroke-width:1.5}
+  .icon-aj{fill:var(--c-aj)}
+  .st-ok{color:var(--c-aj)}.st-off{color:var(--dim)}
+
+  /* ============ MODEL A: OUTLINE MINIMAL ============ */
+  .A .card{background:var(--fundo);border:1px solid var(--c);border-radius:0;padding:10px;min-height:72px;display:flex;flex-direction:column;gap:3px;position:relative}
+  .A .card.wifi{--c:var(--c-wifi)}.A .card.nfc{--c:var(--c-nfc)}.A .card.ir{--c:var(--c-ir)}.A .card.aj{--c:var(--c-aj)}
+  .A .card.off{--c:#2b303a;opacity:.72}
+  .A .card .ic{width:20px;height:20px}
+  .A .card .nm{font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--bone);margin-top:4px}
+  .A .card .s{font-size:9.5px;color:var(--mute);display:flex;align-items:center;gap:4px}
+  .A .card .s i{width:5px;height:5px;background:var(--c-aj)}
+  .A .card.off .s i{background:var(--dim)}
+  .A .btn{background:transparent;border:1px solid var(--c);color:var(--c);padding:10px 12px;font:11px/1 "SF Mono",monospace;text-align:center;font-weight:600;letter-spacing:.5px}
+  .A .btn.wifi{--c:var(--c-wifi)}
+
+  /* ============ MODEL B: SOLID FLAT (fundo saturado) ============ */
+  .B .card{background:color-mix(in srgb, var(--c) 18%, var(--fundo));padding:10px;min-height:72px;display:flex;flex-direction:column;gap:3px;position:relative;border-radius:2px}
+  .B .card.wifi{--c:var(--c-wifi)}.B .card.nfc{--c:var(--c-nfc)}.B .card.ir{--c:var(--c-ir)}.B .card.aj{--c:var(--c-aj)}
+  .B .card.off{--c:#4a505c;background:#14171D}
+  .B .card .ic{width:22px;height:22px}
+  .B .card .nm{font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--bone);margin-top:3px}
+  .B .card .s{font-size:9.5px;color:var(--c);opacity:.95}
+  .B .card.off .s{color:var(--mute)}
+  .B .btn{background:color-mix(in srgb, var(--c) 20%, var(--fundo));border:0;color:var(--bone);padding:12px 12px;font:11px/1 "SF Mono",monospace;text-align:center;font-weight:600;letter-spacing:.5px;border-radius:2px;border-top:1px solid color-mix(in srgb, var(--c) 40%, transparent)}
+  .B .btn.wifi{--c:var(--c-wifi)}
+
+  /* ============ MODEL C: INDUSTRIAL PANEL (LED + parafusos) ============ */
+  .C .card{background:var(--panel);padding:10px 10px 10px 16px;min-height:72px;display:flex;flex-direction:column;gap:3px;position:relative;border-radius:1px}
+  .C .card.wifi{--c:var(--c-wifi)}.C .card.nfc{--c:var(--c-nfc)}.C .card.ir{--c:var(--c-ir)}.C .card.aj{--c:var(--c-aj)}
+  .C .card.off{--c:#4a505c}
+  .C .card::before{content:'';position:absolute;top:4px;bottom:4px;left:4px;width:2px;background:var(--c);box-shadow:0 0 6px color-mix(in srgb, var(--c) 50%, transparent)}
+  .C .card.off::before{box-shadow:none}
+  .C .card .ic{width:20px;height:20px;align-self:flex-end;position:absolute;top:8px;right:8px}
+  .C .card .nm{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--mute);text-transform:uppercase}
+  .C .card .s{font-size:13px;font-weight:700;color:var(--bone);letter-spacing:.3px}
+  .C .card.off .s{color:var(--mute)}
+  .C .card .screws{position:absolute;top:3px;right:3px;width:2px;height:2px;background:#2b303a;box-shadow:-108px 0 0 #2b303a, 0 66px 0 #2b303a, -108px 66px 0 #2b303a}
+  .C .btn{background:var(--panel);border:0;color:var(--bone);padding:11px 12px 11px 18px;font:11px/1 "SF Mono",monospace;text-align:left;font-weight:600;letter-spacing:.5px;position:relative;border-radius:1px}
+  .C .btn.wifi{--c:var(--c-wifi)}
+  .C .btn::before{content:'';position:absolute;top:3px;bottom:3px;left:4px;width:2px;background:var(--c);box-shadow:0 0 5px color-mix(in srgb, var(--c) 50%, transparent)}
+</style>
+<header>
+  <h1>CyberDeck · 3 modelos de botão</h1>
+  <p>Olho preservado. Só muda chrome dos cards do INÍCIO e dos botões de ação (Scanner, Evil AP, etc).</p>
+</header>
+<main class="wall">
+
+<!-- ========== MODEL A ========== -->
+<section class="col A">
+  <h2><span class="tag">A</span>Outline minimal</h2>
+  <p class="sub">Borda 1px na cor da função, fundo transparente. Ícone colorido, label bold, status muted. Pressed: fundo preenche cor da função.</p>
+  <div class="princ">Emil puro: zero decoração. A cor sinaliza função sem ocupar espaço. Reconhecível por hierarquia tipográfica.</div>
+  <div class="lane">
+    <div class="lbl">INÍCIO</div>
+    <div class="board"><div class="grid4">
+      <div class="card wifi"><svg class="ic icon-wifi" viewBox="0 0 16 16"><path d="M2 5 Q8 1 14 5 L12 7 Q8 4 4 7Z M4 8 Q8 5 12 8 L10 10 Q8 8 6 10Z M7 11 Q8 10 9 11 L8 13Z"/></svg><div class="nm">WI-FI</div><div class="s"><i></i>pronto</div></div>
+      <div class="card nfc off"><svg class="ic icon-nfc" viewBox="0 0 16 16"><rect x="3" y="2" width="6" height="12" rx="1"/><path d="M11 5 Q14 8 11 11 M13 3 Q17 8 13 13"/></svg><div class="nm">NFC</div><div class="s"><i></i>sem peça</div></div>
+      <div class="card ir off"><svg class="ic icon-ir" viewBox="0 0 16 16"><rect x="6" y="3" width="4" height="10" rx="1"/><line x1="8" y1="6" x2="8" y2="6"/></svg><div class="nm">INFRA­VERMELHO</div><div class="s"><i></i>sem peça</div></div>
+      <div class="card aj"><svg class="ic icon-aj" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="1.5"/><circle cx="12" cy="3.7" r="1.8"/><rect x="2" y="7.5" width="12" height="1.5"/><circle cx="5" cy="8.3" r="1.8"/><rect x="2" y="12" width="12" height="1.5"/><circle cx="10" cy="12.7" r="1.8"/></svg><div class="nm">AJUSTES</div><div class="s"><i></i>pronto</div></div>
+    </div></div>
+    <div class="lbl">MÓDULOS WI-FI</div>
+    <div class="board"><div class="actions">
+      <div class="btn wifi">Scanner</div>
+      <div class="btn wifi">Evil AP</div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ========== MODEL B ========== -->
+<section class="col B">
+  <h2><span class="tag">B</span>Solid flat</h2>
+  <p class="sub">Fundo sutilmente tingido da cor da função (18% opacity). Ícone grande, label branco, status na cor. Pressed: fundo mais saturado.</p>
+  <div class="princ">Botão tem "corpo" — não é só borda. Cor identifica função pela cor dominante do card, não só pelo ícone. Mais presente visualmente.</div>
+  <div class="lane">
+    <div class="lbl">INÍCIO</div>
+    <div class="board"><div class="grid4">
+      <div class="card wifi"><svg class="ic icon-wifi" viewBox="0 0 16 16"><path d="M2 5 Q8 1 14 5 L12 7 Q8 4 4 7Z M4 8 Q8 5 12 8 L10 10 Q8 8 6 10Z M7 11 Q8 10 9 11 L8 13Z"/></svg><div class="nm">WI-FI</div><div class="s">● pronto</div></div>
+      <div class="card nfc off"><svg class="ic icon-nfc" viewBox="0 0 16 16"><rect x="3" y="2" width="6" height="12" rx="1"/><path d="M11 5 Q14 8 11 11 M13 3 Q17 8 13 13"/></svg><div class="nm">NFC</div><div class="s">○ sem peça</div></div>
+      <div class="card ir off"><svg class="ic icon-ir" viewBox="0 0 16 16"><rect x="6" y="3" width="4" height="10" rx="1"/></svg><div class="nm">INFRA­VERMELHO</div><div class="s">○ sem peça</div></div>
+      <div class="card aj"><svg class="ic icon-aj" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="1.5"/><circle cx="12" cy="3.7" r="1.8"/><rect x="2" y="7.5" width="12" height="1.5"/><circle cx="5" cy="8.3" r="1.8"/><rect x="2" y="12" width="12" height="1.5"/><circle cx="10" cy="12.7" r="1.8"/></svg><div class="nm">AJUSTES</div><div class="s">● pronto</div></div>
+    </div></div>
+    <div class="lbl">MÓDULOS WI-FI</div>
+    <div class="board"><div class="actions">
+      <div class="btn wifi">Scanner</div>
+      <div class="btn wifi">Evil AP</div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ========== MODEL C ========== -->
+<section class="col C">
+  <h2><span class="tag">C</span>Industrial panel</h2>
+  <p class="sub">Painel tipo equipamento: strip de "LED" lateral vermelho+accent, parafusos discretos nos cantos, hierarquia invertida (status grande como herói, função pequena). Pressed: LED pulsa.</p>
+  <div class="princ">Equipamento de laboratório, não app. A status é a informação principal. Ícone aparece discreto no canto. LED lateral sinaliza "ativo/offline" à distância.</div>
+  <div class="lane">
+    <div class="lbl">INÍCIO</div>
+    <div class="board"><div class="grid4">
+      <div class="card wifi"><div class="screws"></div><svg class="ic icon-wifi" viewBox="0 0 16 16" style="opacity:.65"><path d="M2 5 Q8 1 14 5 L12 7 Q8 4 4 7Z M4 8 Q8 5 12 8 L10 10 Q8 8 6 10Z M7 11 Q8 10 9 11 L8 13Z"/></svg><div class="nm">Wi-Fi</div><div class="s">pronto</div></div>
+      <div class="card nfc off"><div class="screws"></div><svg class="ic icon-nfc" viewBox="0 0 16 16" style="opacity:.5;stroke:var(--dim)"><rect x="3" y="2" width="6" height="12" rx="1"/><path d="M11 5 Q14 8 11 11"/></svg><div class="nm">NFC</div><div class="s">sem peça</div></div>
+      <div class="card ir off"><div class="screws"></div><svg class="ic icon-ir" viewBox="0 0 16 16" style="opacity:.5;stroke:var(--dim)"><rect x="6" y="3" width="4" height="10" rx="1"/></svg><div class="nm">Infra­vermelho</div><div class="s">sem peça</div></div>
+      <div class="card aj"><div class="screws"></div><svg class="ic icon-aj" viewBox="0 0 16 16" style="opacity:.65"><rect x="2" y="3" width="12" height="1.5"/><circle cx="12" cy="3.7" r="1.8"/><rect x="2" y="7.5" width="12" height="1.5"/><circle cx="5" cy="8.3" r="1.8"/><rect x="2" y="12" width="12" height="1.5"/><circle cx="10" cy="12.7" r="1.8"/></svg><div class="nm">Ajustes</div><div class="s">pronto</div></div>
+    </div></div>
+    <div class="lbl">MÓDULOS WI-FI</div>
+    <div class="board"><div class="actions">
+      <div class="btn wifi">Scanner</div>
+      <div class="btn wifi">Evil AP</div>
+    </div></div>
+  </div>
+</section>
+
+</main>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberDeck — preview do tema</title>
+<style>
+  :root{
+    --fundo:#080304; --painel:#180709; --borda:#3a141a; --texto:#ede5e2;
+    --mudo:#9a7074; --apagado:#6e5054; --ok:#e0a53a; --olho:#ff2234;
+    --wifi:#ff3a46; --nfc:#ff6672; --ir:#ff6a2a; --bt:#c43048;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:#0a0506;color:var(--texto);
+    font-family:"DejaVu Sans Mono","JetBrains Mono",ui-monospace,monospace;
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;
+    padding:28px 16px 60px;gap:22px;
+    background-image:radial-gradient(1200px 500px at 50% -10%,#2a0a0e 0%,#0a0506 60%);
+  }
+  h1{font-size:18px;letter-spacing:2px;font-weight:700}
+  h1 b{color:var(--olho)}
+  .sub{color:var(--mudo);font-size:12px;letter-spacing:1px;text-align:center;max-width:560px;line-height:1.5}
+  .bezel{
+    background:linear-gradient(#241416,#120809);padding:16px;border-radius:14px;
+    border:1px solid #3a1a1e;box-shadow:0 0 0 2px #0b0405,0 18px 50px rgba(0,0,0,.6),inset 0 0 30px rgba(255,34,52,.05);
+  }
+  /* tela real do dispositivo: 320x240, escalada */
+  .screen{
+    width:320px;height:240px;background:var(--fundo);position:relative;overflow:hidden;
+    transform:scale(2.1);transform-origin:top left;image-rendering:pixelated;
+    border:1px solid #1a0a0c;
+  }
+  .screen-wrap{width:672px;height:504px}
+  /* ---- header ---- */
+  .hdr{position:absolute;top:0;left:0;right:0;height:46px;background:var(--painel);
+       display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:2px solid var(--borda)}
+  .hdr .bar{position:absolute;left:0;bottom:-2px;width:72px;height:2px;background:var(--mudo)}
+  .hdr .back{color:var(--mudo);font-size:16px}
+  .hdr .ttl{font-size:14px;letter-spacing:1px}
+  .hdr .rt{margin-left:auto;color:var(--mudo);font-size:11px}
+  .accent{color:var(--wifi)}
+  /* ---- home ---- */
+  .eye{position:absolute;left:22px;top:6px}
+  .brand{position:absolute;left:150px;top:14px;font-size:15px;letter-spacing:3px}
+  .batt{position:absolute;right:8px;top:9px;font-size:12px;color:var(--mudo)}
+  .grid{position:absolute;left:8px;top:48px;right:8px;bottom:6px;
+        display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:7px}
+  .tile{background:var(--painel);border:1px solid var(--borda);position:relative;
+        display:flex;flex-direction:column;justify-content:center;gap:3px;padding:6px 8px;cursor:pointer;
+        clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+  .tile:hover{border-color:var(--c)}
+  .tile .ico{font-size:17px;line-height:1}
+  .tile .nm{font-size:12px;letter-spacing:1px}
+  .tile .st{font-size:9px;color:var(--mudo)}
+  .tile .strip{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+  .tile .nm,.tile .ico{color:var(--texto)}
+  /* ---- listas ---- */
+  .list{position:absolute;left:0;right:0;top:46px;bottom:0;padding:8px 10px;overflow:hidden}
+  .sec{color:var(--c,var(--mudo));font-size:9px;letter-spacing:2px;text-transform:uppercase;
+       margin:7px 2px 4px;display:flex;align-items:center;gap:6px}
+  .sec:first-child{margin-top:0}
+  .sec::after{content:"";flex:1;height:1px;background:var(--borda)}
+  .row{background:var(--painel);border:1px solid var(--borda);height:26px;margin-bottom:5px;
+       display:flex;align-items:center;gap:8px;padding:0 9px;font-size:12px;cursor:pointer;
+       clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%)}
+  .row:hover{border-color:var(--c)}
+  .row .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+  .row .lbl{flex:1}
+  .row .chev{color:var(--mudo);font-size:12px}
+  .row.atk .lbl{color:var(--texto)}
+  .foot{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:9px;color:var(--mudo)}
+  /* legenda / painel lateral */
+  .panel{max-width:672px;width:100%;background:#120809;border:1px solid #2a1215;border-radius:10px;padding:16px 18px}
+  .panel h2{font-size:13px;letter-spacing:2px;color:var(--olho);margin-bottom:10px}
+  .panel ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .panel li{font-size:12.5px;color:#cbb6b4;line-height:1.5;padding-left:16px;position:relative}
+  .panel li::before{content:"▸";position:absolute;left:0;color:var(--olho)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .tab{font-family:inherit;background:#1a0b0d;color:var(--mudo);border:1px solid #3a141a;
+       padding:7px 12px;font-size:11px;letter-spacing:1px;cursor:pointer;border-radius:6px}
+  .tab:hover{color:var(--texto)}
+  .tab.on{background:var(--olho);color:#140304;border-color:var(--olho);font-weight:700}
+  .hint{font-size:11px;color:var(--apagado)}
+</style>
+</head>
+<body>
+  <h1>CYBER<b>DECK</b> · preview do tema</h1>
+  <p class="sub">Tela real 320×240 (paisagem), escalada 2,1×. Clique nos cartões e nas linhas pra navegar. Nenhuma função foi removida — só reorganizada e re-tematizada.</p>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="bezel">
+    <div class="screen-wrap"><div class="screen" id="scr"></div></div>
+  </div>
+  <div class="hint" id="crumb"></div>
+
+  <div class="panel">
+    <h2>O QUE MUDOU</h2>
+    <ul>
+      <li><b style="color:#fff">Tema:</b> preto-sangue de fundo, cartões marrom-escuro, cada categoria num tom da mesma família vermelha — some o ciano/roxo/azul.</li>
+      <li><b style="color:#fff">Bluetooth virou categoria própria</b> no Início, em vez de ficar escondido dentro de "Rede".</li>
+      <li><b style="color:#fff">Hierarquia dentro dos módulos:</b> seções <i>Recon</i> × <i>Ataque</i> (Wi-Fi) e <i>Ler · Escrever · Avançado</i> (NFC).</li>
+      <li><b style="color:#fff">Itens de ataque</b> ganham o ponto do olho vermelho (<span style="color:var(--olho)">●</span>), pra distinguir do que é só leitura.</li>
+      <li>Leve: tudo continua desenho sólido, sem imagem, mesmo texto das telas de hoje.</li>
+    </ul>
+  </div>
+
+<script>
+const C={wifi:'#ff3a46',bt:'#c43048',nfc:'#ff6672',ir:'#ff6a2a',usb:'#e0a53a',aj:'#e0a53a',olho:'#ff2234'};
+const eye=`<svg width="56" height="30" viewBox="0 0 56 30" class="eye">
+  <path d="M2 15 Q28 -4 54 15 Q28 34 2 15 Z" fill="none" stroke="#ede5e2" stroke-width="2"/>
+  <circle cx="28" cy="15" r="8" fill="#2a0609"/><circle cx="28" cy="15" r="7" fill="none" stroke="#ff2234" stroke-width="2"/>
+  <circle cx="28" cy="15" r="3" fill="#ff2234"/></svg>`;
+
+const I={
+ wifi:'<path d="M2 9 Q11 -2 20 9" /><path d="M5 12 Q11 5 17 12"/><path d="M8 15 Q11 11 14 15"/><circle cx="11" cy="18" r="1.4" fill="currentColor" stroke="none"/>',
+ bt:'<path d="M8 3 L14 8 L8 13 L8 1 L14 16 L8 21 L8 9" fill="none"/>',
+ nfc:'<rect x="2" y="5" width="18" height="13" rx="1.5"/><path d="M2 9 H20"/><path d="M13 13 q3 0 3 2"/><path d="M13 11 q5 0 5 4"/>',
+ ir:'<rect x="3" y="2" width="9" height="18" rx="2"/><circle cx="7.5" cy="6" r="1.4" fill="currentColor" stroke="none"/><path d="M15 6 q3 5 0 10"/><path d="M17 4 q5 7 0 14"/>',
+ usb:'<path d="M11 1 V20"/><path d="M11 4 L8 8 H14 Z" fill="currentColor" stroke="none"/><circle cx="6" cy="14" r="2"/><path d="M6 14 L11 10"/><rect x="14" y="8" width="4" height="4"/><path d="M16 12 L11 15"/>',
+ aj:'<circle cx="11" cy="11" r="4"/><path d="M11 1 V4 M11 18 V21 M1 11 H4 M18 11 H21 M4 4 L6 6 M16 16 L18 18 M18 4 L16 6 M6 16 L4 18"/>',
+};
+const svg=k=>`<svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${I[k]}</svg>`;
+const HOME=[
+  {k:'wifi',nm:'Wi-Fi',st:'2,4 GHz'},
+  {k:'bt',nm:'Bluetooth',st:'BLE 5.0'},
+  {k:'nfc',nm:'NFC',st:'13,56 MHz'},
+  {k:'ir',nm:'IR',st:'infravermelho'},
+  {k:'usb',nm:'USB',st:'pendrive'},
+  {k:'aj',nm:'Ajustes',st:'sistema'},
+];
+
+const SCREENS={
+  wifi:{ttl:'Ataques de rede',c:C.wifi,secs:[
+    {h:'Reconhecimento',items:[
+      {t:'Escanear redes Wi-Fi'},{t:'Sniffer de sondagem'},{t:'Captura handshake/WPS',atk:1}]},
+    {h:'Ataque',items:[
+      {t:'Evil Twin',atk:1},{t:'Deauth direto',atk:1},{t:'Beacon flood',atk:1},{t:'Conectar manual'}]},
+  ]},
+  bt:{ttl:'Bluetooth BLE',c:C.bt,secs:[
+    {h:'Reconhecimento',items:[{t:'Escanear aparelhos BLE'}]},
+    {h:'Ataque',items:[{t:'Spam Fast Pair',atk:1},{t:'Spam multi-marca',atk:1}]},
+  ],foot:'BLE 5.0 LE · anúncios falsos'},
+  nfc:{ttl:'Ataques NFC',c:C.nfc,secs:[
+    {h:'Ler',items:[{t:'Ler cartão'},{t:'Ler MIFARE Classic'},{t:'Ler NTAG / NDEF'}]},
+    {h:'Escrever',items:[{t:'Emular cartão'},{t:'Gravar NTAG'},{t:'Gravar UID Gen1a'}]},
+    {h:'Avançado',items:[{t:'Darkside: achar chaves',atk:1},{t:'Cartões salvos (clonar)'}]},
+  ]},
+  ir:{ttl:'Controles IR',c:C.ir,secs:[
+    {h:'Controles',items:[{t:'Aprender controle'},{t:'Controles salvos'}]},
+    {h:'Ataque',items:[{t:'Bloquear controle (jammer)',atk:1},{t:'Desligar TVs (NEC)',atk:1}]},
+  ]},
+  usb:{ttl:'Pendrive',c:C.usb,secs:[
+    {h:'Armazenamento',items:[{t:'Abrir pendrive'},{t:'Ver arquivos'},{t:'Enviar HID/teclado',atk:1}]},
+  ],foot:'conecte um pendrive na USB-OTG'},
+  aj:{ttl:'Ajustes',c:C.aj,secs:[
+    {h:'Sistema',items:[{t:'Atualizar (OTA)'},{t:'Monitor WiFi'}]},
+    {h:'Diagnóstico',items:[{t:'testar o toque'},{t:'reiniciar'}]},
+  ],foot:'versão 1.5.0 · PSRAM livre 7.3 MB'},
+};
+
+const scr=document.getElementById('scr');
+function home(){
+  scr.innerHTML=eye+`<div class="brand">CYBERDECK</div><div class="batt">82%</div>
+    <div class="grid">`+HOME.map((t,i)=>`
+      <div class="tile" style="--c:${C[t.k]}" onclick="show('${t.k}')">
+        <div class="strip"></div><div class="ico">${svg(t.k)}</div>
+        <div class="nm">${t.nm}</div><div class="st">${t.st}</div></div>`).join('')+`</div>`;
+  crumb('Início');
+}
+function show(k){
+  const s=SCREENS[k];
+  let h=`<div class="hdr" style="--c:${s.c}"><span class="back" onclick="home()">‹</span>
+    <span class="ttl">${s.ttl}</span><div class="bar"></div></div><div class="list" style="--c:${s.c}">`;
+  s.secs.forEach(sec=>{
+    h+=`<div class="sec">${sec.h}</div>`;
+    sec.items.forEach(it=>{
+      const dot=it.atk?`background:${C.olho};box-shadow:0 0 6px ${C.olho}`
+                      :`background:transparent;border:1.5px solid var(--mudo)`;
+      h+=`<div class="row ${it.atk?'atk':''}">
+        <span class="dot" style="${dot}"></span>
+        <span class="lbl">${it.t}</span><span class="chev">›</span></div>`;
+    });
+  });
+  if(s.foot)h+=`<div class="foot">${s.foot}</div>`;
+  h+=`</div>`;
+  scr.innerHTML=h; crumb('Início › '+s.ttl);
+}
+function crumb(t){document.getElementById('crumb').textContent=t;}
+
+const tabs=[['home','Início'],['wifi','Wi-Fi'],['bt','Bluetooth'],['nfc','NFC'],['ir','IR'],['usb','USB'],['aj','Ajustes']];
+const tb=document.getElementById('tabs');
+tabs.forEach(([k,n])=>{const b=document.createElement('button');b.className='tab';b.textContent=n;
+  b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    k==='home'?home():show(k);};tb.appendChild(b);});
+tb.firstChild.classList.add('on');
+home();
+</script>
+</body>
+</html>

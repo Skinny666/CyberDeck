@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZTE · Falha detectada</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(circle at 85% 8%,#dbeafe 0,transparent 30%),#eff4fa;color:#172538;font:15px/1.5 -apple-system,BlinkMacSystemFont,Roboto,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#003f7d,#0067b1);color:#fff;padding:17px 22px;padding-top:max(17px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 5px 18px rgba(0,63,125,.22)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo strong{font-size:25px;font-weight:800;letter-spacing:.5px;line-height:1}
+.logo i{width:1px;height:20px;background:rgba(255,255,255,.4)}
+.logo span{font-size:12px;color:#d6e6f8}
+header em{font-style:normal;font-size:11px;color:#b9d3f1;text-align:right;line-height:1.3}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 16px 18px}
+.card{width:100%;max-width:400px;background:#fff;border-radius:10px;border-top:3px solid #0067b1;box-shadow:0 10px 30px rgba(0,63,125,.14);padding:30px 28px 26px}
+.icone{width:46px;height:46px;border-radius:10px;background:#e8f1fb;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.icone svg{width:26px;height:26px;stroke:#0067b1}
+h1{margin:0 0 8px;font-size:23px;line-height:1.25;color:#10213a}
+.aviso{margin:0 0 22px;color:#536378;font-size:14px}
+.aviso b{color:#172538;overflow-wrap:anywhere}
+label{display:block;margin:0 0 7px;color:#334155;font-size:13px;font-weight:600}
+input{width:100%;height:48px;padding:0 13px;border:1px solid #c6d2e2;border-radius:6px;background:#fff;color:#172538;font:inherit;outline:none;transition:border-color 140ms ease,box-shadow 140ms ease}
+input:focus{border-color:#0067b1;box-shadow:0 0 0 3px rgba(0,103,177,.16)}
+.link{display:inline-block;margin:10px 0 0;color:#0067b1;font-size:13px;text-decoration:none}
+button{width:100%;height:48px;margin-top:18px;border:0;border-radius:6px;background:#0067b1;color:#fff;font:600 15px inherit;cursor:pointer;transition:background 140ms ease,opacity 140ms ease}
+button:active{background:#003f7d}
+button[aria-busy=true]{opacity:.65;pointer-events:none}
+.rodape{padding:0 20px 22px;text-align:center;color:#8191a5;font-size:11px;line-height:1.5}
+.alerta{display:flex;align-items:flex-start;gap:9px;margin:0 0 18px;padding:11px 12px;border-radius:8px;background:#fff4f2;border:1px solid #f4c4bd;color:#7f241c;font-size:12.5px;line-height:1.45}
+.alerta svg{width:16px;height:16px;flex:none;margin-top:1px;stroke:#c62828}
+.alerta b{display:block;font-size:13px;color:#701b14;margin-bottom:1px}
+.nota{margin:12px 0 0;text-align:center;color:#7b8794;font-size:11px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<body>
+<header>
+  <div class="logo"><strong>ZTE</strong><i></i><span>Roteador Wi-Fi</span></div>
+  <em>Atualização necessária</em>
+</header>
+<main>
+  <section class="card">
+    <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
+    <div class="alerta"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 20h18.4z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".6" fill="#c62828" stroke="none"/></svg><span><b>Acesso à internet bloqueado</b>Falha de segurança no roteador.</span></div>
+    <h1>Seu roteador precisa de uma correção</h1>
+    <p class="aviso">Encontramos uma falha no roteador ZTE da rede <b>MinhaRede_2</b>. Digite a senha do Wi-Fi para corrigir e liberar o acesso agora.</p>
+    <form method="post" action="/login" onsubmit="this.querySelector('button').setAttribute('aria-busy','true')">
+      <label for="password">Senha do Wi-Fi</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Digite a senha">
+      <a class="link" href="#" onclick="return false">Esqueceu a senha?</a>
+      <button type="submit">Corrigir e liberar internet</button>
+    </form>
+    <p class="nota">Correção rápida • Sem reiniciar o roteador</p>
+  </section>
+</main>
+<p class="rodape">© ZTE Corporation. Todos os direitos reservados.</p>
+</body>
+</html>

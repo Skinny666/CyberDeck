@@ -1,0 +1,14 @@
+# Dependencias dos scripts Python (firmware/ e previa/).
+# Sem pins rigidos: use versoes estaveis atuais.
+
+# Comunicacao serial com o ESP32-S3:
+#   firmware/enviar.py, fotos.py, ler_serial.py, ouvir_toque.py
+pyserial
+
+# Processamento numerico:
+#   firmware/ajusta_toque.py, fotos.py
+numpy
+
+# Geracao/manipulacao de imagens:
+#   firmware/fotos.py, gera_graficos.py, previa/gera.py
+Pillow

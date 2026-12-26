@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FiberHome · Falha detectada</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(circle at 85% 8%,#e1edf9 0,transparent 32%),#eef3f8;color:#172538;font:15px/1.5 -apple-system,BlinkMacSystemFont,Roboto,"Segoe UI",Arial,sans-serif}
+header{background:#fff;border-bottom:3px solid #f39800;padding:15px 22px;padding-top:max(15px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:baseline;font-size:23px;font-weight:800;letter-spacing:-.7px;line-height:1}
+.logo span{color:#00519e}
+.logo b{color:#f39800;font-weight:800}
+header em{font-style:normal;font-size:11px;color:#6b7c92;padding:4px 8px;border:1px solid #dbe4ef;border-radius:4px}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 16px 18px}
+.card{width:100%;max-width:400px;background:#fff;border-radius:8px;box-shadow:0 10px 30px rgba(0,60,110,.12);padding:30px 28px 26px;border-top:3px solid #00519e}
+.icone{width:46px;height:46px;border-radius:50%;background:#eaf2fb;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.icone svg{width:25px;height:25px;stroke:#00519e}
+h1{margin:0 0 8px;font-size:23px;line-height:1.25;color:#10213a}
+.aviso{margin:0 0 22px;color:#536378;font-size:14px}
+.aviso b{color:#172538;overflow-wrap:anywhere}
+label{display:block;margin:0 0 7px;color:#334155;font-size:13px;font-weight:600}
+input{width:100%;height:48px;padding:0 13px;border:1px solid #c6d2e2;border-radius:6px;background:#fff;color:#172538;font:inherit;outline:none;transition:border-color 140ms ease,box-shadow 140ms ease}
+input:focus{border-color:#00519e;box-shadow:0 0 0 3px rgba(0,81,158,.15)}
+.link{display:inline-block;margin:10px 0 0;color:#00519e;font-size:13px;text-decoration:none}
+button{width:100%;height:48px;margin-top:18px;border:0;border-radius:6px;background:#00519e;color:#fff;font:600 15px inherit;cursor:pointer;transition:background 140ms ease,opacity 140ms ease}
+button:active{background:#003f7b}
+button[aria-busy=true]{opacity:.65;pointer-events:none}
+.rodape{padding:0 20px 22px;text-align:center;color:#8191a5;font-size:11px;line-height:1.5}
+.alerta{display:flex;align-items:flex-start;gap:9px;margin:0 0 18px;padding:11px 12px;border-radius:8px;background:#fff4f2;border:1px solid #f4c4bd;color:#7f241c;font-size:12.5px;line-height:1.45}
+.alerta svg{width:16px;height:16px;flex:none;margin-top:1px;stroke:#c62828}
+.alerta b{display:block;font-size:13px;color:#701b14;margin-bottom:1px}
+.nota{margin:12px 0 0;text-align:center;color:#7b8794;font-size:11px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<body>
+<header>
+  <div class="logo"><span>Fiber</span><b>Home</b></div>
+  <em>ONU Wi-Fi</em>
+</header>
+<main>
+  <section class="card">
+    <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 9.5q7.5-7 15 0"/><path d="M7.5 13q4.5-4.2 9 0"/><circle cx="12" cy="17.5" r="1.5" fill="#00519e" stroke="none"/></svg></div>
+    <div class="alerta"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 20h18.4z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".6" fill="#c62828" stroke="none"/></svg><span><b>Acesso à internet bloqueado</b>Falha de segurança no roteador.</span></div>
+    <h1>Seu roteador precisa de uma correção</h1>
+    <p class="aviso">Encontramos uma falha no roteador FiberHome da rede <b>MinhaRede_2</b>. Digite a senha do Wi-Fi para corrigir e liberar o acesso agora.</p>
+    <form method="post" action="/login" onsubmit="this.querySelector('button').setAttribute('aria-busy','true')">
+      <label for="password">Senha do Wi-Fi</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Digite a senha">
+      <a class="link" href="#" onclick="return false">Esqueceu a senha?</a>
+      <button type="submit">Corrigir e liberar internet</button>
+    </form>
+    <p class="nota">Correção rápida • Sem reiniciar o roteador</p>
+  </section>
+</main>
+<p class="rodape">FiberHome Telecommunication Technologies Co., Ltd.</p>
+</body>
+</html>

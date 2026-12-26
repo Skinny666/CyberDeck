@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberDeck — Painel (paisagem)</title>
+<style>
+  :root{ --bg:#070809; --tx:#e7e3d8; --mu:#8b93a0; --ac:#aeb7c0; --ease-out:cubic-bezier(.23,1,.32,1); }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{ background:radial-gradient(900px 500px at 50% 0%, #101317 0%, var(--bg) 60%); color:var(--tx);
+    min-height:100vh; font:14px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace; -webkit-font-smoothing:antialiased;
+    padding:26px 18px 48px; display:flex; flex-direction:column; align-items:center; }
+  header.top{max-width:620px;width:100%;text-align:center}
+  h1{font-size:18px;margin:0;letter-spacing:.3px;font-weight:600}
+  .sub{color:var(--mu);margin:7px 0 0;font-size:12.5px}
+  .ctl{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:14px}
+  .seg{display:flex;align-items:center;gap:8px;background:#121419;border:1px solid #20242b;border-radius:10px;
+    padding:7px 11px;font-size:12px;color:var(--mu);cursor:pointer;user-select:none;transition:transform .14s var(--ease-out)}
+  .seg:active{transform:scale(.97)}
+  .seg input{appearance:none;width:30px;height:17px;border-radius:9px;background:#2a2f38;position:relative;outline:none;cursor:pointer;transition:background .18s var(--ease-out);flex:none}
+  .seg input::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#0c0e11;transition:transform .2s var(--ease-out)}
+  .seg input:checked{background:var(--ac)} .seg input:checked::after{transform:translateX(13px)}
+  button.reset{font:inherit;font-size:12px;color:var(--tx);background:#121419;border:1px solid #20242b;border-radius:10px;padding:8px 13px;cursor:pointer;transition:transform .14s var(--ease-out)}
+  button.reset:active{transform:scale(.97)}
+  .wrap{margin-top:22px}
+  .bezel{background:linear-gradient(180deg,#16181d,#0e1013);border:1px solid #23262d;border-radius:18px;padding:16px;
+    box-shadow:0 30px 70px -30px #000,inset 0 1px 0 #ffffff0d}
+  .bezel canvas{display:block;width:560px;height:420px;border-radius:8px;image-rendering:pixelated;cursor:pointer;touch-action:none;background:#000}
+  @media (max-width:620px){ .bezel canvas{width:min(92vw,520px);height:auto;aspect-ratio:320/240} }
+  .hint{color:#5b636e;font-size:11px;margin:18px auto 0;max-width:560px;text-align:center;line-height:1.5}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>CyberDeck · Painel (paisagem 320×240)</h1>
+  <p class="sub">UI nova da tela, horizontal, monocromática e densa. Organização por categoria de ataque + visor de LOGS rápido. Toque como se fosse o dedo; nada vai para a placa.</p>
+  <div class="ctl">
+    <label class="seg"><input type="checkbox" id="reduz"> movimento reduzido</label>
+    <button class="reset" id="next">NEXT</button>
+    <button class="reset" id="ok">OK</button>
+    <button class="reset" id="reset">reiniciar</button>
+  </div>
+  <p class="sub" style="margin-top:8px;font-size:11px">dois botões físicos: <b>NEXT</b> move o foco · <b>OK</b> aciona · (teclado: → / Enter · Backspace volta)</p>
+</header>
+<div class="wrap"><div class="bezel"><canvas width="320" height="240"></canvas></div></div>
+<p class="hint">Espelha as funções do firmware v1.24.1. Sem mascote e sem cor: hierarquia por brilho/peso de fonte e inversão no toque. Catálogo e logs são data-driven.</p>
+
+<script>/*FONTE*/</script>
+<script>/*REUSO*/</script>
+<script>/*APP*/</script>
+<script>
+  const OPC = window.OPC;
+  const cv = document.querySelector('canvas'), cx = cv.getContext('2d');
+  const d = new Deck(MODELOS[0]); window.__deck = d;
+  const pos = e => { const r = cv.getBoundingClientRect();
+    return [Math.floor((e.clientX-r.left)*320/r.width), Math.floor((e.clientY-r.top)*240/r.height)]; };
+  cv.addEventListener('pointerdown',e=>{ cv.setPointerCapture(e.pointerId); const[x,y]=pos(e); d.tap(x,y); });
+  cv.addEventListener('pointermove',e=>{ if(!e.buttons)return; const[x,y]=pos(e); d.mover(x,y); });
+  cv.addEventListener('pointerup',e=>{ const[x,y]=pos(e); d.up(x,y); });
+  cv.addEventListener('pointercancel',()=>d.cancela());
+  document.getElementById('reduz').onchange = e=>OPC.reduzido=e.target.checked;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ document.getElementById('reduz').checked=true; OPC.reduzido=true; }
+  document.getElementById('reset').onclick = ()=>d.reinicia();
+  document.getElementById('next').onclick = ()=>d.next();
+  document.getElementById('ok').onclick = ()=>d.ok();
+  window.addEventListener('keydown',e=>{
+    const k=e.key.toLowerCase();
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||k==='n'){ d.next(); e.preventDefault(); }
+    else if(e.key==='Enter'||k==='o'){ d.ok(); e.preventDefault(); }
+    else if(e.key==='Backspace'||e.key==='ArrowLeft'){ d.voltar(); e.preventDefault(); }
+  });
+  const t0 = performance.now();
+  function quadro(){ cx.putImageData(d.desenha(performance.now()-t0),0,0); requestAnimationFrame(quadro); }
+  requestAnimationFrame(quadro);
+</script>
+</body>
+</html>

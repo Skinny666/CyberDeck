@@ -1,0 +1,507 @@
+
+/* ============================================================
+   CENA
+   ============================================================ */
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, innerWidth/innerHeight, 1, 4000);
+camera.position.set(250,180,250);
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.075;
+controls.target.set(0,25,0);
+controls.minDistance = 60;
+controls.maxDistance = 900;
+controls.maxPolarAngle = Math.PI*0.52;
+
+/* fundo em gradiente */
+{
+  const g = new THREE.SphereGeometry(2200, 32, 24);
+  const m = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite:false,
+    uniforms:{top:{value:new THREE.Color(0xffffff)}, bot:{value:new THREE.Color(0xf6f7f9)}},
+    vertexShader:'varying float h; void main(){ h = normalize(position).y; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader:'varying float h; uniform vec3 top; uniform vec3 bot; void main(){ float t = smoothstep(-0.25,0.55,h); gl_FragColor = vec4(mix(bot,top,t),1.0); }'
+  });
+  scene.add(new THREE.Mesh(g,m));
+}
+/* environment leve para reflexos PBR */
+{
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new THREE.Scene();
+  const mkPanel = (c,i,pos,rot,s)=>{
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(s[0],s[1]),
+      new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i), side:THREE.DoubleSide}));
+    m.position.set(...pos); m.rotation.set(...rot); envScene.add(m);
+  };
+  envScene.background = new THREE.Color(0xdfe3e8);
+  mkPanel(0xffffff, 3.2, [0,70,0], [Math.PI/2,0,0], [160,160]);
+  mkPanel(0xd8e4f2, 1.3, [-80,20,0], [0,Math.PI/2,0], [120,90]);
+  mkPanel(0xffe8d2, 1.1, [80,25,-20], [0,-Math.PI/2,0], [120,90]);
+  const env = pmrem.fromScene(envScene, 0.04);
+  scene.environment = env.texture;
+  pmrem.dispose();
+}
+
+/* luzes */
+scene.add(new THREE.HemisphereLight(0xeef2f7, 0xb9bec6, 0.85));
+const key = new THREE.DirectionalLight(0xfff0dd, 1.2);
+key.position.set(150,250,100);
+key.castShadow = true;
+key.shadow.mapSize.set(1024,1024);
+key.shadow.bias = -0.001;
+key.shadow.normalBias = 0.4;
+{
+  const c = key.shadow.camera;
+  c.left=-180; c.right=180; c.top=180; c.bottom=-180; c.near=1; c.far=700;
+  c.updateProjectionMatrix();
+}
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xbdd6ff, 0.4); fill.position.set(-200,100,-150); scene.add(fill);
+const rim  = new THREE.DirectionalLight(0xdce8ff, 0.6); rim.position.set(0,100,-250); scene.add(rim);
+
+/* chão: grid + recebedor de sombra */
+const grid = new THREE.GridHelper(400, 40, 0x9aa3af, 0xc9ced6);
+grid.position.y = -0.4;
+grid.material.transparent = true; grid.material.opacity = 0.5;
+scene.add(grid);
+{
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(1400,1400), new THREE.ShadowMaterial({opacity:0.17}));
+  sh.rotation.x = -Math.PI/2; sh.position.y = -0.45; sh.receiveShadow = true;
+  scene.add(sh);
+}
+
+/* ============================================================
+   MONTAGEM  (origem: centro da planta, y=0 = fundo externo)
+   ============================================================ */
+const root = new THREE.Group();
+scene.add(root);
+
+function safe(fn, label){
+  try {
+    if (typeof fn !== 'function') throw new Error('função ausente');
+    const g = fn();
+    if(!g) throw new Error('retorno vazio');
+    return g;
+  } catch(e){
+    console.error('[peça] '+label, e);
+    const g = new THREE.Group();
+    g.add(mk(rbox(10,10,10,1), MAT.plastic(0xff3366)));
+    return g;
+  }
+}
+
+/* FORMATO RETRATO: a caixa e a tampa giram 90 graus, entao no mundo
+   X = 97 mm (largura) e Z = 148 mm (altura). Interior: X +/-46,5  Z +/-72. */
+const Z_ESP = -33;               // centro do conjunto ESP + shield (eixo longo)
+const FOAM_TOP = 14;             // topo da espuma EVA
+const ESP_Y = 34.0;              // ESP elevado em espaçadores de 20 mm
+const DISP_Y = ESP_Y + 4.6;      // header 8,5 + espaçador 2,5: PCB do shield 11 mm acima
+const LID_Y = 52, LID_TOP = 55;
+/* Janela justa no vidro: 49 (X) x 61 (Z) no mundo, centrada no modulo TFT.
+   O PCB do shield fica 3,8 mm abaixo da tampa; so o modulo TFT atravessa.
+   Como a tampa gira +90 graus, no sistema dela: x = -z_mundo, z = x_mundo. */
+const WIN = { x: -(Z_ESP - 1.5 - SHIELD_DX), z: 0, w: 61, d: 49.6 };
+
+const defs = [];
+function add(keyName, label, color, group, pos, rotY, explode, opts){
+  const holder = new THREE.Group();
+  holder.add(group);
+  holder.position.set(pos[0], pos[1], pos[2]);
+  if (rotY) group.rotation.y = rotY;
+  if (opts && opts.basis) group.quaternion.setFromRotationMatrix(
+    new THREE.Matrix4().makeBasis(...opts.basis.map(v => new THREE.Vector3(...v))));
+  if (opts && opts.rotX) group.rotation.x = opts.rotX;
+  if (opts && opts.rotZ) group.rotation.z = opts.rotZ;
+  holder.userData.home = holder.position.clone();
+  holder.userData.explode = new THREE.Vector3(explode[0], explode[1], explode[2]);
+  root.add(holder);
+  defs.push({key:keyName, label, color, holder, group, on:true});
+  return holder;
+}
+
+const caseG   = safe(typeof buildCase==='function'?buildCase:null, 'caixa');
+const lidG    = safe(typeof buildLid==='function'?(()=>buildLid(WIN)):null, 'tampa');
+const pbG     = safe(typeof buildPowerBank==='function'?buildPowerBank:null, 'power bank');
+const adapG   = safe(typeof buildUsbAdapter==='function'?buildUsbAdapter:null, 'adaptador');
+const foamG   = safe(typeof buildFoam==='function'?buildFoam:null, 'espuma');
+const espG    = safe(typeof buildEspUno==='function'?buildEspUno:null, 'esp32');
+const dispG   = safe(typeof buildDisplayShield==='function'?buildDisplayShield:null, 'display');
+const nfcG    = safe(typeof buildNfc==='function'?buildNfc:null, 'nfc');
+const irRxG   = safe(typeof buildIrReceiver==='function'?buildIrReceiver:null, 'ir rx');
+const irTxG   = safe(typeof buildIrEmitter==='function'?buildIrEmitter:null, 'ir tx');
+const btn1G   = safe(typeof buildButton==='function'?(()=>buildButton('NEXT')):null, 'botão NEXT');
+const btn2G   = safe(typeof buildButton==='function'?(()=>buildButton('OK')):null, 'botão OK');
+const smaG    = safe(typeof buildSMA==='function'?buildSMA:null, 'sma');
+const antG    = safe(typeof buildAntenna==='function'?buildAntenna:null, 'antena');
+
+add('caixa','Caixa PB-114', '#1b1d21', caseG,  [0,0,0], Math.PI/2, [0,0,0]);
+add('powerbank','Power bank', '#2a2d33', pbG,  [0,2,0], -Math.PI/2, [0,14,0]);
+add('adaptador','Adaptador USB','#3a3d44', adapG,[ESP_USB_Z, ESP_Y+3.2-3.5, 10.1], Math.PI/2, [0,26,0]);
+add('espuma','Espuma EVA', '#4b4f56', foamG,   [0,11,-31.5], Math.PI/2, [0,34,0]);
+add('esp','ESP32-S3 UNO', '#6b2b7a', espG,     [0,ESP_Y,Z_ESP], Math.PI/2, [0,52,0]);
+add('display','Display TFT 2.4"','#b82020', dispG,[0,DISP_Y,Z_ESP], Math.PI/2, [0,76,0]);
+/* Modulos IR em pe, com a placa no plano vertical: +X da placa olha para a
+   parede de cima (-Z), a face dos componentes para +X. O emissor entra no furo;
+   o sensor do KY-022 fica no meio da placa dele, entao olha ATRAVES do furo.  */
+const IR_B = [[0,0,-1],[1,0,0],[0,-1,0]];
+add('irrx','IR receptor KY-022','#15171b', irRxG, [-20-irRxG.userData.eixo, 24, -62.1], 0, [0,44,-58], {basis:IR_B});
+add('irtx','IR emissor KY-005','#9fd0ff', irTxG, [5-irTxG.userData.eixo, 24, -74.2+irTxG.userData.ponta], 0, [0,44,-58], {basis:IR_B});
+/* PN532: 45 x 45. Centrado o bastante para nao bater no poste do canto
+   (x > 36,9) nem na porca dos botoes (z < 20).                          */
+const NFC = [14.2, 47.4, 45];
+add('tampa','Tampa', '#ece8df', lidG,          [0,LID_Y,0], Math.PI/2, [0,124,0]);
+add('nfc','NFC PN532 V3', '#c0342b', nfcG,     [NFC[0],NFC[1],NFC[2]], 0, [0,104,0]);
+add('botoes','Botões NEXT / OK','#111318', new THREE.Group(), [0,LID_TOP,0], 0, [0,168,0]);
+/* base SMA atravessando a parede curta Z- (lateral superior), 38 mm de altura */
+add('sma','Base SMA','#d6b163', smaG,[-31,34,-74], 0, [0,10,-70], {rotX:-Math.PI/2});
+add('antena','Antena WiFi','#121418', antG,    [-31,34,-79], -Math.PI/2, [0,10,-95], {rotX:-Math.PI/2});
+
+/* botões: dois, 27 mm entre centros */
+{
+  const g = defs.find(d=>d.key==='botoes').group;
+  btn1G.position.set(-28,0,12); btn1G.rotation.y = Math.PI/2; g.add(btn1G);
+  btn2G.position.set(-1,0,12);  btn2G.rotation.y = Math.PI/2; g.add(btn2G);
+}
+/* espaçadores de nylon: elevam o ESP ate a tampa para o display sair fora */
+{
+  const H = ESP_Y - FOAM_TOP;
+  const nyl = MAT.plastic(0x0e1014, 0.6);
+  const steel = MAT.metal(0xc8ccd2, 0.25);
+  const cols = ESP_HOLES;                 // furos reais da placa
+  for (let i=0;i<cols.length;i++){
+    const col = mk(hex(3, H), nyl);
+    col.position.set(cols[i][0], -H/2, cols[i][1]);
+    espG.add(col);
+    const sc = mk(cyl(2.6, 1.2, 18), steel);
+    sc.position.set(cols[i][0], 2.2, cols[i][1]);
+    espG.add(sc);
+  }
+}
+/* cabo verde = subgrupo do power bank, com toggle próprio.
+   Com o ESP elevado, o cabo sobe rente a parede -X ate o adaptador. */
+{
+  const cable = pbG.userData && pbG.userData.cable;
+  if (cable){
+    const plug = pbG.userData.plug;
+    /* mundo = (-lz, ly+2, lx)  <=>  local = (wz, wy-2, -wx) */
+    const loc = p => [p[2], p[1]-2, -p[0]];
+    const eixoY = ESP_Y + 3.2;                       // centro do USB-C da placa
+    plug.position.set(...loc([ESP_USB_Z, eixoY, 17.8 + 11]));
+    const sai = [ESP_USB_Z + 12.4, eixoY, 28.8 + 7];  // saida lateral do plug
+    const route = [[34.2, PB_CABO[1]+2, PB_CABO[0]], [38.2, PB_CABO[1]+3.0, PB_CABO[0]-0.5],
+      [42.8, 13, 52], [43.2, 22.5, 45.5], [36.5, 31, 40.5], [23.5, 35.4, 37.4],
+      [10, eixoY-0.3, sai[2]+0.4], sai].map(loc);
+    const cabo = mk(flatTube(route, 5, 2, 200), MAT.rubber(PB_VERDE));
+    cable.add(cabo);
+    reg(cabo, 'Cabo fixo do power bank', '5 × 2 mm · ' + mmDe(route) + ' no modelo (real ~80 mm, a medir)');
+    defs.push({key:'cabo', label:'Cabo verde', color:'#9ccc12', holder:cable, group:cable, on:true, child:true});
+  }
+}
+
+/* ---------------------------------------------------------------- FIAÇÃO
+   As pontas dos fios NAO sao numeros digitados: saem do mapa de pinos da
+   placa (ESP_PINS) e dos pinos dos proprios modulos (userData.pins), ja na
+   posicao final. Se um modulo mudar de lugar, o fio vai junto.
+
+   PN532  SDA->SDA (IO8)  SCL->SCL (IO9)  VCC->3V3  GND->GND (power)
+   KY-022 S->IO39   V->3V3   - ->emenda
+   KY-005 S->IO38   - ->GND (power)      (o pino do meio nao tem funcao)
+   NEXT   ->IO41 e emenda     OK ->IO40 e emenda
+   Emenda de terra -> um unico pino GND do header digital.               */
+{
+  const fios = new THREE.Group();
+  const C = { vcc:0xc0392b, gnd:0x16181c, sda:0x2f7fd6, scl:0xd9b327,
+              sig:0x3aa655, ir:0xdd7a22, btn:0xb06cc8 };
+  root.updateMatrixWorld(true);
+  const esp = n => { const p = ESP_PINS[n]; return [p[1], ESP_Y - 0.1, Z_ESP - p[0]]; };
+  const mod = (g, n) => g.localToWorld(new THREE.Vector3(...g.userData.pins[n])).toArray();
+  const nfcPin = i => [NFC[0] - 3.81 + i*2.54, NFC[1] - 2.4, NFC[2] - 22.5 + 2.2 - 7.4];
+
+  const RFIO = 0.65;                       /* 26 AWG, PVC, Ø1,3 mm */
+  const ligacoes = [];
+  function fio(a, mid, b, cor, nome){
+    const pts = [a].concat(mid, [b]);
+    const m = mk(tube(pts, RFIO, 140), MAT.rubber(cor));
+    fios.add(m);
+    ligacoes.push({nome, a, b, m});
+    reg(m, nome, '26 AWG · Ø1,3 mm · ' + mmDe(pts));
+  }
+  /* conector Dupont femea 2,54 x 2,54 x 14: engole 6 mm do pino */
+  const dup = MAT.plastic(0x141518, 0.6);
+  function dupont(p, d, nome){
+    const c = p.map((v,i)=> v + d[i]*1);
+    const m = mk(rbox(d[0]?14:2.45, d[1]?14:2.45, d[2]?14:2.45, 0.15), dup);
+    m.position.set(...c); fios.add(m);
+    reg(m, 'Conector Dupont fêmea — ' + nome, '2,54 × 2,54 × 14 mm');
+    return p.map((v,i)=> v + d[i]*7.6);
+  }
+
+  /* --- PN532: pinos em L para baixo ------------------------------------ */
+  const N = ['GND','VCC','SDA','SCL'].map((n,i)=> dupont(nfcPin(i), [0,-1,0], 'PN532 ' + n));
+  const desce = (p, k) => [[p[0], 33.5-k, p[2]-0.6], [p[0]+0.4, 29-k, p[2]-6], [p[0]+0.8, 27.4-k, 2]];
+  fio(N[0], desce(N[0],0).concat([[15, 29.4, -15], [20.8, 30.6, -33]]), esp('GND_P1'), C.gnd, 'Fio PN532 GND → GND');
+  fio(N[1], desce(N[1],0).concat([[18.6, 26.6, -14], [22.4, 30, -28]]), esp('3V3'), C.vcc, 'Fio PN532 VCC → 3V3');
+  fio(N[2], desce(N[2],1.6).concat([[10, 25, -8], [-2, 25.6, -16], [-16, 28.4, -19.4]]), esp('SDA'), C.sda, 'Fio PN532 SDA → IO8 (pino SDA)');
+  fio(N[3], desce(N[3],3.2).concat([[12, 23.6, -4], [0, 25.0, -11.5], [-15, 27.6, -16.6]]), esp('SCL'), C.scl, 'Fio PN532 SCL → IO9 (pino SCL)');
+
+  /* --- KY-022 e KY-005: pinos no plano da placa, saindo para +Z -------- */
+  const zP = [0,0,1];
+  const rS = dupont(mod(irRxG,'S'), zP, 'KY-022 S'), rV = dupont(mod(irRxG,'V'), zP, 'KY-022 +'),
+        rG = dupont(mod(irRxG,'-'), zP, 'KY-022 –');
+  const tS = dupont(mod(irTxG,'S'), zP, 'KY-005 S'), tG = dupont(mod(irTxG,'-'), zP, 'KY-005 –');
+  const J = [-28.6, 29.5, -26];                 /* emenda de terra */
+  fio(rS, [[rS[0], rS[1]-0.2, -32], [-21.6, 23.6, -27.8], [-20.2, 29, -31], [-18.6, 32.4, -40]], esp('IO39'), C.sig, 'Fio KY-022 S → IO39');
+  fio(rV, [[-20.2, 23.8, -36.2], [-15.8, 20.6, -33], [0, 18.4, -28], [14, 21.6, -29], [22.6, 29, -31.6]], esp('3V3'), C.vcc, 'Fio KY-022 + → 3V3');
+  fio(rG, [[rG[0]-0.3, rG[1], rG[2]+4], [-25.6, 28, -31]], J, C.gnd, 'Fio KY-022 – → emenda');
+  fio(tS, [[tS[0]-0.4, tS[1]+0.3, tS[2]+4], [-5, 28.6, -32.5], [-14.5, 31, -37]], esp('IO38'), C.ir, 'Fio KY-005 S → IO38');
+  fio(tG, [[tG[0]+0.6, tG[1], tG[2]+4], [11, 23, -31.5], [20.5, 27.6, -37]], esp('GND_P2'), C.gnd, 'Fio KY-005 – → GND');
+
+  /* --- botoes: rabicho de fabrica, 1NO com pull-up interno ------------- */
+  const b1S = mod(btn1G,'S'), b1G = mod(btn1G,'GND'), b2S = mod(btn2G,'S'), b2G = mod(btn2G,'GND');
+  const io = n => esp(n);
+  fio(b1S, [[-28.4, 26.4, b1S[2]-1], [-24.4, 23.0, 4], [-17.6, 22.0, -10], [-15, 23.4, -26], [-14.2, 26.2, -39], [-15.4, 30.8, -47.4]], io('IO41'), C.btn, 'Fio botão NEXT → IO41');
+  fio(b2S, [[1.4, 26.4, b2S[2]-2.4], [1.8, 22.6, 2], [-5, 20.6, -14], [-10.4, 23.4, -33], [-13.4, 30.4, -44.6]], io('IO40'), C.btn, 'Fio botão OK → IO40');
+  fio(b1G, [[-28.8, 25.8, b1G[2]-1.4], [-30.6, 24, 0], [-30.4, 26.6, -16]], J, C.gnd, 'Fio botão NEXT GND → emenda');
+  fio(b2G, [[-3.8, 25, b2G[2]-2.2], [-12, 19.6, -2], [-24, 20, -2.4], [-30.6, 23, -12]], J, C.gnd, 'Fio botão OK GND → emenda');
+  fio(J, [[-27, 32, -24.6]], esp('GND_D'), C.gnd, 'Rabo da emenda → GND');
+  const luva = mk(tube([[J[0]-0.6, J[1]-3, J[2]+1.6], [J[0], J[1], J[2]], [J[0]+0.6, J[1]+2.2, J[2]+0.6]], 1.7, 20), MAT.plastic(0x25282d, 0.55));
+  fios.add(luva);
+  reg(luva, 'Emenda de terra (termo-retrátil)', 'Ø3,4 mm · 4 fios');
+
+  const fh = add('fios','Fiação NFC / IR / botões','#b06cc8', fios, [0,0,0], 0, [0,0,0]);
+  fh.userData.wiring = true;
+  fh.userData.ligacoes = ligacoes;
+
+  /* --- pigtail RP-SMA -> U.FL: agora chega ao conector do modulo -------- */
+  const pig = new THREE.Group();
+  const u = [ESP_UFL[1], ESP_Y + 1.6 + 0.8 + 1.2, Z_ESP - ESP_UFL[0]];
+  const pts = [[-31, 34, -65.6], [-31.6, 34, -61.5]];
+  for (let i = 0; i <= 20; i++){                   /* folga: 1 volta e 1/4 */
+    const a = Math.PI/2 - i/20*Math.PI*2.0;
+    pts.push([-35.6 + i*0.12, 24.0 + 10.8*Math.sin(a), -53 + 10.8*Math.cos(a)]);
+  }
+  pts.push([-32.6, 36.6, -60], [-28.8, 38.8, -66.6], [-20, 40.2, -69.3], [0, 40.4, -69], [8, 40.2, -66], [u[0], 39.9, u[2]-3.4], [u[0], u[1]+0.55, u[2]-0.6]);
+  const pc = mk(tube(pts, 0.6, 300), MAT.rubber(0x3a3d42));
+  pig.add(pc);
+  reg(pc, 'Pigtail RP-SMA → U.FL', 'Ø1,2 mm · ' + mmDe(pts));
+  const cap = mk(cyl(1.35, 0.9, 20), MAT.gold()); cap.position.set(...u); pig.add(cap);
+  const crimpU = mk(rbox(1.3, 0.8, 2.6, 0.2), MAT.gold()); crimpU.position.set(u[0], u[1]+0.35, u[2]-1.8); pig.add(crimpU);
+  const ph = add('pig','Pigtail U.FL','#3a3d42', pig, [0,0,0], 0, [0,0,0]);
+  ph.userData.wiring = true;
+}
+
+/* materiais exclusivos da carcaça (transparência / wireframe) */
+const shellMats = [];
+{
+  const shell = (caseG.userData && caseG.userData.shell) || [];
+  const list = shell.length ? shell : (()=>{ const a=[]; caseG.traverse(o=>{ if(o.isMesh) a.push(o); }); return a; })();
+  list.forEach(m=>{
+    if(!m.isMesh) return;
+    m.material = m.material.clone();
+    m.material.transparent = true;
+    m.material.opacity = 0.3;
+    m.material.depthWrite = false;
+    m.castShadow = false;
+    shellMats.push(m.material);
+  });
+}
+
+/* ============================================================
+   UI
+   ============================================================ */
+const CHECK = '<svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2 4.8 8.5 9.5 3.8" stroke="#0d1117" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const togWrap = document.getElementById('toggles');
+const order = ['tampa','caixa','nfc','botoes','antena','sma','display','esp','espuma','adaptador','powerbank','cabo','fios','pig','irtx','irrx'];
+order.forEach(k=>{
+  const d = defs.find(x=>x.key===k); if(!d) return;
+  const row = document.createElement('label');
+  row.className = 'row';
+  row.innerHTML = '<input type="checkbox" checked><span class="box">'+CHECK+'</span>'+
+                  '<span class="sw" style="background:'+d.color+'"></span><span class="nm">'+d.label+'</span>';
+  row.querySelector('input').addEventListener('change', e=>{
+    d.on = e.target.checked;
+    d.holder.visible = d.on;
+  });
+  togWrap.appendChild(row);
+});
+
+const modes = document.getElementById('modes');
+function modeRow(label, checked, onChange){
+  const row = document.createElement('label');
+  row.className = 'row';
+  row.innerHTML = '<input type="checkbox"'+(checked?' checked':'')+'><span class="box">'+CHECK+'</span><span class="nm">'+label+'</span>';
+  row.querySelector('input').addEventListener('change', e=>onChange(e.target.checked));
+  modes.appendChild(row);
+}
+modeRow('Caixa transparente', true, v=>{
+  shellMats.forEach(m=>{ m.opacity = v?0.3:1; m.transparent = v; m.depthWrite = !v; m.needsUpdate = true; });
+});
+modeRow('Wireframe caixa', false, v=>{ shellMats.forEach(m=>{ m.wireframe = v; }); });
+modeRow('Grid de referência', true, v=>{ grid.visible = v; });
+
+const expEl = document.getElementById('exp'), expV = document.getElementById('expv');
+function applyExplode(t){
+  defs.forEach(d=>{
+    if(d.child) return;
+    const e = d.holder.userData.explode, h = d.holder.userData.home;
+    d.holder.position.set(h.x + e.x*t, h.y + e.y*t, h.z + e.z*t);
+    /* a fiação só faz sentido com tudo no lugar */
+    if(d.holder.userData.wiring) d.holder.visible = d.on && t < 0.02;
+  });
+}
+expEl.addEventListener('input', ()=>{
+  const v = +expEl.value;
+  expEl.style.setProperty('--p', v+'%');
+  expV.textContent = v+'%';
+  applyExplode(v/100);
+});
+expEl.style.setProperty('--p','0%');
+
+/* legenda */
+const legend = document.getElementById('legend');
+[['#ece8df','Tampa ABS'],['#1b1d21','Caixa / plásticos'],['#6b2b7a','PCB ESP32-S3'],['#b82020','PCB display / NFC'],
+ ['#d6b163','Contatos dourados'],['#c9ccd1','Metais / blindagem'],['#9ccc12','Cabo USB embutido']]
+ .forEach(([c,t])=>{
+  const d = document.createElement('div');
+  d.innerHTML = '<i style="background:'+c+'"></i>'+t;
+  legend.appendChild(d);
+});
+
+/* vistas */
+const VIEWS = {
+  iso:   {p:[250,180,250], t:[0,25,0]},
+  top:   {p:[0,360,0.6],   t:[0,20,0]},
+  front: {p:[0,45,360],    t:[0,25,0]},
+  side:  {p:[330,55,0.6],  t:[0,25,0]},
+  reset: {p:[250,180,250], t:[0,25,0]},
+};
+let tween = null;
+document.querySelectorAll('button.v').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const v = VIEWS[b.dataset.view]; if(!v) return;
+    if(b.dataset.view==='reset'){ expEl.value=0; expEl.dispatchEvent(new Event('input')); }
+    tween = {
+      t0: performance.now(), dur: 620,
+      from: camera.position.clone(), to: new THREE.Vector3(...v.p),
+      fromT: controls.target.clone(), toT: new THREE.Vector3(...v.t)
+    };
+  });
+});
+const easeInOut = x => x<0.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
+
+/* picking */
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+const hint = document.getElementById('hint');
+const pop = document.getElementById('pop'), popn = document.getElementById('popn'), popd = document.getElementById('popd');
+document.getElementById('popx').addEventListener('click', ()=>{ pop.classList.remove('on'); setSel(null); });
+let selBox = null, selected = null;
+
+function findPart(o){
+  let cur = o;
+  while(cur){ if(cur.userData && cur.userData.part) return cur; cur = cur.parent; }
+  return null;
+}
+function pick(ev){
+  ptr.x = (ev.clientX/innerWidth)*2-1;
+  ptr.y = -(ev.clientY/innerHeight)*2+1;
+  ray.setFromCamera(ptr, camera);
+  const hits = ray.intersectObjects(root.children, true);
+  for(const h of hits){
+    if(!h.object.visible) continue;
+    if(h.object.material && h.object.material.opacity < 0.5 && h.object.material.transparent) continue;
+    const p = findPart(h.object);
+    if(p) return p;
+  }
+  return null;
+}
+function setSel(p){
+  if(selBox){ scene.remove(selBox); selBox.geometry.dispose(); selBox = null; }
+  selected = p;
+  if(!p) return;
+  const box = new THREE.Box3().setFromObject(p);
+  selBox = new THREE.Box3Helper(box, 0xffd34d);
+  selBox.material.depthTest = false;
+  selBox.material.transparent = true;
+  selBox.renderOrder = 999;
+  scene.add(selBox);
+}
+let moved = false, downAt = 0;
+canvas.addEventListener('pointerdown', ()=>{ moved=false; downAt=performance.now(); });
+canvas.addEventListener('pointermove', ev=>{
+  moved = true;
+  const p = pick(ev);
+  if(p){
+    hint.textContent = p.userData.part.name;
+    hint.style.left = ev.clientX+'px';
+    hint.style.top = ev.clientY+'px';
+    hint.classList.add('on');
+    canvas.style.cursor = 'pointer';
+  } else {
+    hint.classList.remove('on');
+    canvas.style.cursor = 'default';
+  }
+});
+canvas.addEventListener('pointerleave', ()=>hint.classList.remove('on'));
+canvas.addEventListener('click', ev=>{
+  if(performance.now()-downAt > 260 && moved) return; // arrastou a câmera
+  const p = pick(ev);
+  setSel(p);
+  if(p){
+    popn.textContent = p.userData.part.name;
+    popd.textContent = p.userData.part.dims || '—';
+    pop.classList.add('on');
+  } else {
+    pop.classList.remove('on');
+  }
+});
+addEventListener('keydown', e=>{ if(e.key==='Escape'){ pop.classList.remove('on'); setSel(null); } });
+
+/* render sob demanda: não renderiza quando nada mudou. GPU idle quando parado. */
+let needsRender = true;
+const rerender = () => { needsRender = true; };
+controls.addEventListener('change', rerender);
+/* qualquer input/change/click na UI dispara 1 render no próximo frame */
+['input','change','click'].forEach(ev => addEventListener(ev, rerender, true));
+
+addEventListener('resize', ()=>{
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  needsRender = true;
+});
+
+/* loop */
+function frame(now){
+  requestAnimationFrame(frame);
+  controls.update();                                  // damping emite 'change' enquanto converge
+  if(tween){
+    const k = Math.min(1,(now-tween.t0)/tween.dur), e = easeInOut(k);
+    camera.position.lerpVectors(tween.from, tween.to, e);
+    controls.target.lerpVectors(tween.fromT, tween.toT, e);
+    needsRender = true;
+    if(k>=1) tween = null;
+  }
+  if(selected && selBox){ selBox.box.setFromObject(selected); needsRender = true; }
+  if(needsRender){
+    renderer.render(scene, camera);
+    needsRender = false;
+  }
+}
+requestAnimationFrame(frame);
+setTimeout(()=>document.getElementById('loading').classList.add('off'), 120);
+window.__dbg = {THREE, defs, PARTS, root, scene, camera, controls};
+console.log('peças registradas:', PARTS.length);
+</script>
+</body>
+</html>

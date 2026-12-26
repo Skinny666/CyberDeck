@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberDeck — 3 modelos de interface</title>
+<style>
+  :root{
+    --bg:#070809; --bg2:#0d0f12; --card:#121419; --linha:#20242b;
+    --tx:#e7e3d8; --mu:#8b93a0; --ac:#5cf2a0;
+    --ease-out:cubic-bezier(.23,1,.32,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #11151a 0%, var(--bg) 60%);
+    color:var(--tx); min-height:100vh;
+    font:14px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    -webkit-font-smoothing:antialiased;
+    padding:28px 20px 56px;
+  }
+  header.top{max-width:1160px;margin:0 auto 22px}
+  h1{font-size:19px;margin:0;letter-spacing:.2px;font-weight:600}
+  .sub{color:var(--mu);margin:6px 0 0;font-size:13px;max-width:70ch}
+  .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+  .seg{display:flex;align-items:center;gap:8px;background:var(--card);
+    border:1px solid var(--linha);border-radius:10px;padding:7px 11px;font-size:12.5px;color:var(--mu);
+    cursor:pointer;user-select:none;transition:transform .14s var(--ease-out),border-color .14s var(--ease-out),color .14s var(--ease-out)}
+  .seg:active{transform:scale(.97)}
+  .seg input{appearance:none;width:30px;height:17px;border-radius:9px;background:#2a2f38;position:relative;outline:none;cursor:pointer;transition:background .18s var(--ease-out);flex:none}
+  .seg input::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#0c0e11;transition:transform .2s var(--ease-out)}
+  .seg input:checked{background:var(--ac)}
+  .seg input:checked::after{transform:translateX(13px)}
+  .seg:has(input:checked){color:var(--tx);border-color:#30363f}
+  button.reset{font:inherit;font-size:12.5px;color:var(--tx);background:var(--card);border:1px solid var(--linha);
+    border-radius:10px;padding:8px 13px;cursor:pointer;transition:transform .14s var(--ease-out),background .14s var(--ease-out)}
+  button.reset:active{transform:scale(.97)}
+  button.reset:hover{background:#171a20}
+
+  .grade{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;gap:26px;justify-content:center}
+  .dev{flex:0 0 auto;width:300px}
+  .rot{display:flex;align-items:baseline;gap:9px;margin:0 2px 11px}
+  .rot b{font-size:14px;font-weight:600}
+  .rot .n{color:var(--mu);font-size:11px;border:1px solid var(--linha);border-radius:6px;padding:1px 6px}
+  .rot .tag{color:var(--mu);font-size:12px;margin-left:auto;text-align:right}
+  .bezel{background:linear-gradient(180deg,#16181d,#0e1013);border:1px solid #23262d;border-radius:20px;
+    padding:14px;box-shadow:0 24px 60px -28px #000,inset 0 1px 0 #ffffff0d}
+  .bezel canvas{display:block;width:272px;height:362.666px;border-radius:7px;image-rendering:pixelated;
+    cursor:pointer;touch-action:none;background:#000}
+  @media (max-width:700px){ .dev{width:min(92vw,340px)} .bezel canvas{width:100%;height:auto;aspect-ratio:240/320} }
+  .hint{color:#5b636e;font-size:11px;margin:10px 2px 0;line-height:1.45}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>CyberDeck · três direções de interface</h1>
+  <p class="sub">Prévias vivas em 240×320 (a tela real). Toque como se fosse o dedo — nada vai para a placa. Cada modelo tem seu layout, cor, tipografia e movimento. Fluxo: Início → Wi-Fi · NFC · IR · Ajustes.</p>
+  <div class="ctl">
+    <label class="seg"><input type="checkbox" id="sync" checked> sincronizar navegação</label>
+    <label class="seg"><input type="checkbox" id="chuva" checked> chuva de código</label>
+    <label class="seg"><input type="checkbox" id="reduz"> movimento reduzido</label>
+    <button class="reset" id="reset">reiniciar telas</button>
+  </div>
+</header>
+<div class="grade" id="grade"></div>
+<p class="hint" style="max-width:1160px;margin:22px auto 0">O olho (personagem) e o tom escuro são mantidos nos três. Movimento segue o framework do Emil Kowalski: feedback de toque imediato, ease-out forte, stagger nas listas, durações curtas; respeita “movimento reduzido”.</p>
+
+<script>/*FONTE*/</script>
+<script>/*REUSO*/</script>
+<script>/*APP*/</script>
+<script>
+  const OPC = window.OPC;
+  const grade = document.getElementById('grade');
+  const decks = [];
+  MODELOS.forEach((sk,i)=>{
+    const dev = document.createElement('div'); dev.className='dev';
+    dev.innerHTML = `<div class="rot"><span class="n">0${i+1}</span><b>${sk.nome}</b><span class="tag">${sk.tag}</span></div>
+      <div class="bezel"><canvas width="240" height="320"></canvas></div>`;
+    grade.appendChild(dev);
+    const cv = dev.querySelector('canvas'), cx = cv.getContext('2d');
+    const d = new Deck(sk); decks.push({d,cv,cx});
+  });
+  const pos = (cv,e)=>{ const r=cv.getBoundingClientRect();
+    return [Math.floor((e.clientX-r.left)*240/r.width), Math.floor((e.clientY-r.top)*320/r.height)]; };
+  const sync = ()=>document.getElementById('sync').checked;
+  function liga(obj){
+    const {d,cv}=obj;
+    // Só o deck clicado recebe o toque (feedback real). A navegação espelha por AÇÃO, não por pixel.
+    d.onExec = id => { if(sync()) decks.forEach(o=>{ if(o.d!==d) o.d.exec(id, true); }); };
+    cv.addEventListener('pointerdown',e=>{ cv.setPointerCapture(e.pointerId); const[x,y]=pos(cv,e); d.tap(x,y); });
+    cv.addEventListener('pointermove',e=>{ if(!e.buttons)return; const[x,y]=pos(cv,e); d.mover(x,y); });
+    cv.addEventListener('pointerup',e=>{ const[x,y]=pos(cv,e); d.up(x,y); });
+    cv.addEventListener('pointercancel',()=>d.cancela());
+  }
+  decks.forEach(liga);
+  document.getElementById('chuva').onchange = e=>OPC.chuva=e.target.checked;
+  document.getElementById('reduz').onchange = e=>OPC.reduzido=e.target.checked;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ document.getElementById('reduz').checked=true; OPC.reduzido=true; }
+  document.getElementById('reset').onclick = ()=>decks.forEach(o=>o.d.reinicia());
+
+  const t0 = performance.now();
+  function quadro(){
+    const ms = performance.now()-t0;
+    for(const {d,cx} of decks){ cx.putImageData(d.desenha(ms),0,0); }
+    requestAnimationFrame(quadro);
+  }
+  requestAnimationFrame(quadro);
+</script>
+</body>
+</html>

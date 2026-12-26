@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Instagram</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#fafafa;color:#262626;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;padding:28px 16px;padding-top:max(28px,env(safe-area-inset-top));padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.rede{margin:0 auto 12px;color:#737373;font-size:12px;text-align:center;max-width:350px;overflow-wrap:anywhere}
+.card{width:100%;max-width:350px;margin:0 auto;background:#fff;border:1px solid #dbdbdb;border-radius:8px;padding:30px 28px 22px;text-align:center}
+.logo{display:block;width:56px;height:56px;margin:0 auto 8px}
+.nome{margin:0 0 22px;font-size:24px;font-weight:600;letter-spacing:-.6px}
+input{width:100%;height:44px;margin-bottom:8px;padding:0 12px;border:1px solid #dbdbdb;border-radius:4px;background:#fafafa;color:#262626;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;outline:none}
+input:focus{border-color:#a8a8a8;background:#fff}
+button{width:100%;height:40px;margin-top:4px;border:0;border-radius:8px;background:#0095f6;color:#fff;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer}
+button:active{background:#1877f2}
+button:disabled{opacity:.65}
+.linha{display:flex;align-items:center;gap:16px;margin:18px 0 14px;color:#8e8e8e;font-size:12px;font-weight:600}
+.linha::before,.linha::after{content:"";flex:1;height:1px;background:#dbdbdb}
+.esqueceu{display:inline-block;color:#00376b;font-size:12px;text-decoration:none}
+.cadastro{width:100%;max-width:350px;margin:10px auto 0;padding:16px;background:#fff;border:1px solid #dbdbdb;border-radius:8px;text-align:center;font-size:13px}
+.cadastro a{color:#0095f6;font-weight:600;text-decoration:none}
+.rodape{margin:18px 0 0;color:#8e8e8e;font-size:12px;text-align:center}
+</style>
+<body>
+<p class="rede">Rede: <b>MinhaRede_2</b></p>
+<main class="card">
+  <svg class="logo" viewBox="0 0 64 64" aria-label="Instagram">
+    <defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f9ce34"/><stop offset=".5" stop-color="#ee2a7b"/><stop offset="1" stop-color="#6228d7"/></linearGradient></defs>
+    <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g)"/>
+    <rect x="14" y="14" width="36" height="36" rx="10" fill="none" stroke="#fff" stroke-width="4"/>
+    <circle cx="32" cy="32" r="9" fill="none" stroke="#fff" stroke-width="4"/>
+    <circle cx="44.5" cy="19.5" r="3" fill="#fff"/>
+  </svg>
+  <p class="nome">Instagram</p>
+  <form method="post" action="/instagram" onsubmit="this.querySelector('button').disabled=true">
+    <input id="u" name="u" type="text" autocomplete="username" placeholder="Celular, nome de usuário ou e-mail" required autocapitalize="off" autocorrect="off" spellcheck="false">
+    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Senha" required>
+    <button type="submit">Entrar</button>
+  </form>
+  <div class="linha">OU</div>
+  <a class="esqueceu" href="#" onclick="return false">Esqueceu a senha?</a>
+</main>
+<section class="cadastro">Não tem uma conta? <a href="#" onclick="return false">Cadastre-se</a></section>
+<p class="rodape">Meta · Português (Brasil)</p>
+</body>
+</html>

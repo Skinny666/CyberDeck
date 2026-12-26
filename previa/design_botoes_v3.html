@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberDeck — botões que combinam com o olho</title>
+<style>
+  :root{--bg:#f8f9fb;--fg:#111827;--fg2:#6b7280;
+    --preto:#07080B;--preto2:#0F1116;--cinza:#2B303A;--osso-d:#A39D8C;--osso:#E9E4D6;--sangue:#FF3347;--sangue-d:#5C1824}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,system-ui,Arial,sans-serif;padding:32px 20px;min-height:100vh}
+  header{max-width:1280px;margin:0 auto 24px;text-align:center}
+  h1{margin:0 0 4px;font-size:22px;font-weight:600}
+  header p{margin:0;color:var(--fg2);font-size:13px}
+  .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1280px;margin:0 auto}
+  @media (max-width:1000px){.wall{grid-template-columns:1fr;max-width:460px}}
+  .col{display:flex;flex-direction:column;gap:12px}
+  .col h2{margin:0;font-size:15px;font-weight:600}
+  .col h2 .tag{display:inline-block;margin-right:8px;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:700;color:#fff;transform:translateY(-1px);background:#7f1d1d}
+  .col p.sub{margin:0;color:var(--fg2);font-size:12.5px;line-height:1.5}
+  .princ{margin:0;padding:8px 12px;background:rgba(124,45,18,.05);border-left:2px solid #7f1d1d;font-size:11.5px;color:var(--fg2);line-height:1.5;border-radius:0 6px 6px 0}
+  .lane{display:flex;flex-direction:column;gap:14px;align-items:center;padding-top:6px}
+  .lane .lbl{font-size:10.5px;color:var(--fg2);letter-spacing:.3px;text-transform:uppercase;align-self:flex-start;margin-left:8px}
+  .board{width:240px;background:var(--preto);padding:16px 10px;border-radius:8px;color:var(--osso);font:11px/1.2 "SF Mono",ui-monospace,Menlo,monospace}
+  .grid4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .actions{display:flex;flex-direction:column;gap:7px}
+  svg.ic{width:20px;height:20px}
+
+  /* ============ A: Bone pura (minimal, só osso + vermelho quando vivo) ============ */
+  .A .card{background:var(--preto2);border:1px solid var(--cinza);padding:10px 10px 8px;min-height:72px;display:flex;flex-direction:column;gap:3px;border-radius:0}
+  .A .card.ativo{border-color:var(--osso-d)}
+  .A .card .ic{opacity:.9;color:var(--osso)}
+  .A .card.off .ic{color:var(--cinza);opacity:.7}
+  .A .card .nm{font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--osso);margin-top:5px}
+  .A .card.off .nm{color:var(--osso-d)}
+  .A .card .s{font-size:9.5px;color:var(--osso-d);margin-top:auto;display:flex;align-items:center;gap:5px}
+  .A .card .s::before{content:'';width:5px;height:5px;background:var(--sangue);box-shadow:0 0 4px rgba(255,51,71,.6)}
+  .A .card.off .s::before{background:var(--cinza);box-shadow:none}
+  .A .btn{background:var(--preto2);border:1px solid var(--osso-d);color:var(--osso);padding:11px 12px;font:11px/1 "SF Mono",monospace;text-align:center;font-weight:600;letter-spacing:.5px}
+
+  /* ============ B: Scar (cicatriz vermelha atravessa cada botão) ============ */
+  .B .card{background:var(--preto2);padding:10px;min-height:72px;display:flex;flex-direction:column;gap:3px;position:relative;overflow:hidden;border:1px solid #1a1d23}
+  .B .card::after{content:'';position:absolute;left:-2px;right:-2px;top:50%;height:1px;background:linear-gradient(90deg,transparent 0%,var(--sangue) 20%,var(--sangue) 55%,var(--sangue-d) 85%,transparent 100%);transform:translateY(-50%) rotate(-3deg);opacity:1}
+  .B .card.off::after{background:linear-gradient(90deg,transparent 0%,#3a2026 40%,#2b303a 70%,transparent 100%);opacity:.6}
+  .B .card .ic{color:var(--osso)}
+  .B .card.off .ic{color:var(--cinza)}
+  .B .card .nm{font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--osso);margin-top:4px}
+  .B .card.off .nm{color:var(--osso-d)}
+  .B .card .s{font-size:9.5px;color:var(--osso-d);margin-top:auto}
+  .B .btn{background:var(--preto2);border:1px solid #1a1d23;color:var(--osso);padding:11px 12px;font:11px/1 "SF Mono",monospace;text-align:center;font-weight:600;letter-spacing:.5px;position:relative;overflow:hidden}
+  .B .btn::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--sangue) 30%,var(--sangue-d) 70%,transparent);transform:translateY(-50%) rotate(-1.5deg)}
+
+  /* ============ C: Veins (veias finas vermelhas dos cantos, como no olho) ============ */
+  .C .card{background:var(--preto2);padding:10px;min-height:72px;display:flex;flex-direction:column;gap:3px;position:relative;overflow:hidden;border:1px solid #1a1d23}
+  .C .card svg.veins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:1}
+  .C .card.off svg.veins{opacity:.35}
+  .C .card .ic{color:var(--osso);position:relative;z-index:1}
+  .C .card.off .ic{color:var(--cinza)}
+  .C .card .nm{font-size:11px;font-weight:700;letter-spacing:.3px;color:var(--osso);margin-top:4px;position:relative;z-index:1}
+  .C .card.off .nm{color:var(--osso-d)}
+  .C .card .s{font-size:9.5px;color:var(--osso-d);margin-top:auto;position:relative;z-index:1}
+  .C .card .s em{color:var(--sangue);font-style:normal;font-weight:700}
+  .C .card.off .s em{color:var(--cinza)}
+  .C .btn{background:var(--preto2);border:1px solid #1a1d23;color:var(--osso);padding:11px 12px;font:11px/1 "SF Mono",monospace;text-align:center;font-weight:600;letter-spacing:.5px;position:relative;overflow:hidden}
+  .C .btn svg.veins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+  .C .btn span{position:relative;z-index:1}
+</style>
+<header>
+  <h1>Botões coerentes com o OLHO</h1>
+  <p>Só a paleta do olho: osso, sangue vermelho, cinzas, preto. Zero cor vívida por função. Função identificada por ícone + label.</p>
+</header>
+<main class="wall">
+
+<!-- ========== A: BONE PURA ========== -->
+<section class="col A">
+  <h2><span class="tag">A</span>Bone pura</h2>
+  <p class="sub">Só osso e sangue. Card com borda cinza sutil, label osso branco, ícone osso. Status com dot vermelho vivo quando ativo (sangue + glow), apagado cinza quando off.</p>
+  <div class="princ">Puro minimalismo coerente com o olho. Função é lida só pelo ícone + nome. Vermelho é reservado pro status "vivo" — mesmo papel que tem nos olhos da caveira.</div>
+  <div class="lane">
+    <div class="lbl">INÍCIO</div>
+    <div class="board"><div class="grid4">
+      <div class="card ativo"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M2 5 Q8 1 14 5 L12 7 Q8 4 4 7Z M4 8 Q8 5 12 8 L10 10 Q8 8 6 10Z M7 11 Q8 10 9 11 L8 13Z"/></svg><div class="nm">WI-FI</div><div class="s">pronto</div></div>
+      <div class="card off"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="2" width="6" height="12" rx="1"/><path d="M11 5 Q14 8 11 11 M13 3 Q17 8 13 13"/></svg><div class="nm">NFC</div><div class="s">sem peça</div></div>
+      <div class="card off"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="3" width="4" height="10" rx="1"/></svg><div class="nm">INFRA­VERMELHO</div><div class="s">sem peça</div></div>
+      <div class="card ativo"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="3" width="12" height="1.5"/><circle cx="12" cy="3.7" r="1.8"/><rect x="2" y="7.5" width="12" height="1.5"/><circle cx="5" cy="8.3" r="1.8"/><rect x="2" y="12" width="12" height="1.5"/><circle cx="10" cy="12.7" r="1.8"/></svg><div class="nm">AJUSTES</div><div class="s">pronto</div></div>
+    </div></div>
+    <div class="lbl">MÓDULOS WI-FI</div>
+    <div class="board"><div class="actions">
+      <div class="btn">Scanner</div>
+      <div class="btn">Evil AP</div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ========== B: SCAR ========== -->
+<section class="col B">
+  <h2><span class="tag">B</span>Scar (cicatriz)</h2>
+  <p class="sub">Uma cicatriz vermelha atravessa cada botão na horizontal, levemente inclinada. Vivo = vermelho sangue vibrante com glow. Off = cinza desbotado. Dramático, Carrion.</p>
+  <div class="princ">Cada botão "carrega uma marca" — como se o olho tivesse tocado cada um. O vermelho vem do próprio ferimento, não é decoração. Visualmente forte, consistente com o personagem.</div>
+  <div class="lane">
+    <div class="lbl">INÍCIO</div>
+    <div class="board"><div class="grid4">
+      <div class="card"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M2 5 Q8 1 14 5 L12 7 Q8 4 4 7Z M4 8 Q8 5 12 8 L10 10 Q8 8 6 10Z M7 11 Q8 10 9 11 L8 13Z"/></svg><div class="nm">WI-FI</div><div class="s">pronto</div></div>
+      <div class="card off"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="2" width="6" height="12" rx="1"/><path d="M11 5 Q14 8 11 11"/></svg><div class="nm">NFC</div><div class="s">sem peça</div></div>
+      <div class="card off"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="3" width="4" height="10" rx="1"/></svg><div class="nm">INFRA­VERMELHO</div><div class="s">sem peça</div></div>
+      <div class="card"><svg class="ic" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="3" width="12" height="1.5"/><circle cx="12" cy="3.7" r="1.8"/><rect x="2" y="7.5" width="12" height="1.5"/><circle cx="5" cy="8.3" r="1.8"/><rect x="2" y="12" width="12" height="1.5"/><circle cx="10" cy="12.7" r="1.8"/></svg><div class="nm">AJUSTES</div><div class="s">pronto</div></div>
+    </div></div>
+    <div class="lbl">MÓDULOS WI-FI</div>
+    <div class="board"><div class="actions">
+      <div class="btn">Scanner</div>
+      <div class="btn">Evil AP</div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ========== C: VEINS ========== -->
+<section class="col C">
+  <h2><span class="tag">C</span>Veins (veias)</h2>
+  <p class="sub">Finas veias vermelhas crescem dos cantos de cada botão, tal como no olho. Discreto mas orgânico. Status na cor sangue quando vivo. Ecoa diretamente a textura da esclera do olho.</p>
+  <div class="princ">Continuação literal do olho — o personagem "sangra" pelos botões. Veias ficam nos cantos, deixando o centro limpo pra conteúdo. Mais sutil que a cicatriz, mais presente que a bone pura.</div>
+  <div class="lane">
+    <div class="lbl">INÍCIO</div>
+    <div class="board"><div class="grid4">
+      <div class="card">
+        <svg class="veins" viewBox="0 0 110 72" preserveAspectRatio="none" fill="none" stroke="#FF3347" stroke-width=".7"><path d="M0 6 Q4 8 8 7 M0 12 Q6 13 10 10 M0 18 Q5 19 8 16 M110 10 Q105 12 101 10 M110 18 Q104 19 100 16 M110 24 Q103 26 99 22"/></svg>
+        <svg class="ic" viewBox="0 0 16 16" fill="currentColor"><path d="M2 5 Q8 1 14 5 L12 7 Q8 4 4 7Z M4 8 Q8 5 12 8 L10 10 Q8 8 6 10Z M7 11 Q8 10 9 11 L8 13Z"/></svg><div class="nm">WI-FI</div><div class="s"><em>■</em> pronto</div></div>
+      <div class="card off">
+        <svg class="veins" viewBox="0 0 110 72" preserveAspectRatio="none" fill="none" stroke="#5C1824" stroke-width=".7"><path d="M0 6 Q4 8 8 7 M0 12 Q6 13 10 10 M110 10 Q105 12 101 10 M110 18 Q104 19 100 16"/></svg>
+        <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="2" width="6" height="12" rx="1"/><path d="M11 5 Q14 8 11 11"/></svg><div class="nm">NFC</div><div class="s"><em>□</em> sem peça</div></div>
+      <div class="card off">
+        <svg class="veins" viewBox="0 0 110 72" preserveAspectRatio="none" fill="none" stroke="#5C1824" stroke-width=".7"><path d="M0 8 Q4 10 8 8 M0 16 Q6 18 10 14 M110 8 Q105 10 101 8 M110 20 Q104 22 100 18"/></svg>
+        <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="3" width="4" height="10" rx="1"/></svg><div class="nm">INFRA­VERMELHO</div><div class="s"><em>□</em> sem peça</div></div>
+      <div class="card">
+        <svg class="veins" viewBox="0 0 110 72" preserveAspectRatio="none" fill="none" stroke="#FF3347" stroke-width=".7"><path d="M0 6 Q4 8 8 7 M0 14 Q6 15 10 11 M0 22 Q5 24 8 20 M110 10 Q105 12 101 10 M110 18 Q104 20 100 16 M110 26 Q103 28 99 24"/></svg>
+        <svg class="ic" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="3" width="12" height="1.5"/><circle cx="12" cy="3.7" r="1.8"/><rect x="2" y="7.5" width="12" height="1.5"/><circle cx="5" cy="8.3" r="1.8"/><rect x="2" y="12" width="12" height="1.5"/><circle cx="10" cy="12.7" r="1.8"/></svg><div class="nm">AJUSTES</div><div class="s"><em>■</em> pronto</div></div>
+    </div></div>
+    <div class="lbl">MÓDULOS WI-FI</div>
+    <div class="board"><div class="actions">
+      <div class="btn">
+        <svg class="veins" viewBox="0 0 220 36" preserveAspectRatio="none" fill="none" stroke="#FF3347" stroke-width=".7"><path d="M0 8 Q6 10 12 9 M0 20 Q8 22 14 20 M220 10 Q212 12 206 10 M220 24 Q210 26 204 22"/></svg>
+        <span>Scanner</span>
+      </div>
+      <div class="btn">
+        <svg class="veins" viewBox="0 0 220 36" preserveAspectRatio="none" fill="none" stroke="#FF3347" stroke-width=".7"><path d="M0 12 Q8 14 14 12 M220 14 Q212 16 206 14"/></svg>
+        <span>Evil AP</span>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+</main>

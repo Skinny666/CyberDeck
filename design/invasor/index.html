@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Invasor</title>
+<meta name="claude:search" content="Protótipo jogável do Invasor, um jogo tático de turnos sobre invadir uma rede fictícia, feito para a tela de 320x240 do CyberDeck. O jogador escolhe programas, lê o plano da defesa, controla o alerta e enfrenta o servidor principal. Visual em pixel art carmim e grafite, estilo roguelike de cartas. Lista programas, defesas, contratos e condições.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#7a1420;--fundo:#4d0b14;--ink:#f7efe6;--fraco:#eac3bd;--caixa:#232327;--ouro:#f0b44a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.5 'Chakra Petch',system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:24px 16px 40px;display:grid;gap:24px 40px;grid-template-columns:minmax(0,1fr);align-items:center}
+h1{font-size:clamp(36px,5vw,52px);line-height:1.05;margin:0 0 12px}h2{font-size:22px;line-height:1.2;margin:0 0 12px}p{margin:0 0 12px;max-width:62ch}
+.caixa{background:var(--caixa);border-radius:22px;padding:clamp(10px,2.4vw,26px);box-shadow:inset 0 2px 0 #3d3d44,inset 0 -6px 0 #151518,0 18px 0 -4px var(--fundo);width:100%;max-width:760px;margin:auto}
+canvas{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated;background:#0b0b0d;border-radius:4px;outline:6px solid #101013;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.teclas{display:flex;justify-content:center;gap:28px;margin-top:20px}
+button{font:inherit;font-weight:600;color:var(--ink);min-height:44px;border:0;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+.teclas button{width:92px;height:48px;border-radius:24px;background:#c2283a;box-shadow:0 5px 0 #6d101c}.teclas button:active{transform:translateY(4px);box-shadow:0 1px 0 #6d101c}
+.op{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}.op button{background:var(--fundo);border-radius:8px;padding:8px 16px}.op button:hover{background:#390810}.op button:disabled{opacity:.55;cursor:default}
+#aviso{min-height:1.5em;color:var(--ouro)}#estado{color:var(--fraco)}
+.guia{background:var(--fundo)}.guia>div{max-width:1240px;margin:auto;padding:36px 16px 56px;display:grid;gap:36px 40px;grid-template-columns:minmax(0,1fr)}
+dl{margin:0}dl div{padding:8px 0;border-top:1px solid #7a2430}dt{font-weight:700}dd{margin:0;color:var(--fraco)}
+@media(min-width:760px){.guia>div{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,760px) minmax(280px,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<div class="caixa">
+<canvas id="tela" width="320" height="240" role="img" aria-label="Tela do jogo"></canvas>
+<div class="teclas"><button id="next">NEXT</button><button id="ok">OK</button></div>
+</div>
+<section>
+<h1>Invasor</h1>
+<p>A defesa avisa o que vai fazer. Se ela vai te procurar, esconda-se; se está parada, ataque. Derrube o servidor antes que o seu alerta chegue a 100%.</p>
+<p>Na primeira vez, um treino curto ensina a jogar. Até a sua primeira vitória, a invasão é mais fácil e mostra dicas em verde.</p>
+<p>Toque na tela ou use os botões NEXT e OK, como no aparelho. No teclado: seta para a direita e Enter.</p>
+<p id="estado"></p>
+<div class="op"><button id="todos">Liberar os 16 programas</button><button id="zera">Zerar progresso</button></div>
+<p id="aviso" role="status"></p>
+</section>
+</main>
+<div class="guia"><div>
+<section><h2>16 programas, você leva 3</h2><dl id="progs"></dl></section>
+<section><h2>Cada defesa muda uma regra</h2><dl id="defs"></dl></section>
+<section><h2>6 contratos</h2><dl id="conts"></dl></section>
+<section><h2>8 condições de rede</h2><dl id="conds"></dl></section>
+</div></div>
+<script src="fonte.js"></script>
+<script src="regras.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Facebook</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f0f2f5;color:#1c1e21;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 18px;padding-top:max(22px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}
+.topo{width:100%;background:#1877f2;color:#fff;text-align:center;padding:14px 16px 16px;font:700 30px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:-.7px;margin-bottom:-1px}
+.card{width:100%;max-width:396px;background:#fff;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.12);padding:26px 22px 22px;text-align:center}
+.rede{margin:0 0 16px;color:#65676b;font-size:12px;overflow-wrap:anywhere}
+h1{margin:0 0 16px;font-size:20px;font-weight:600;color:#1c1e21}
+input{width:100%;height:48px;margin-bottom:10px;padding:0 14px;border:1px solid #dddfe2;border-radius:6px;background:#fff;color:#1c1e21;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;outline:none}
+input:focus{border-color:#1877f2;box-shadow:0 0 0 2px #e7f3ff}
+button{width:100%;height:48px;margin-top:4px;border:0;border-radius:6px;background:#1877f2;color:#fff;font:600 17px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer}
+button:active{background:#166fe5}
+button[aria-busy=true]{opacity:.65;pointer-events:none}
+.esqueceu{display:inline-block;margin-top:16px;color:#1877f2;font-size:13px;text-decoration:none}
+.rodape{margin:20px 0 0;color:#65676b;font-size:12px;text-align:center}
+</style>
+<body>
+<div class="topo">facebook</div>
+<main class="card">
+  <p class="rede">Rede: <b>MinhaRede_2</b></p>
+  <h1>Entrar no Facebook</h1>
+  <form method="post" action="/facebook" onsubmit="this.querySelector('button').setAttribute('aria-busy','true')">
+    <input id="u" name="u" type="text" inputmode="email" autocomplete="username" placeholder="E-mail ou número de celular" required autocapitalize="off" autocorrect="off" spellcheck="false">
+    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Senha" required>
+    <button type="submit">Entrar</button>
+  </form>
+  <a class="esqueceu" href="#" onclick="return false">Esqueceu a senha?</a>
+</main>
+<p class="rodape">Meta · Português (Brasil)</p>
+</body>
+</html>

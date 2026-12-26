@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Acesso à Internet</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px 16px;padding-top:max(22px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom));background:radial-gradient(circle at 15% 10%,#1d4ed8 0,transparent 42%),radial-gradient(circle at 90% 90%,#0891b2 0,transparent 45%),linear-gradient(145deg,#081426,#0f2747 55%,#0b3b5c);color:#0f172a;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.card{width:100%;max-width:390px;background:#fff;border-radius:22px;padding:26px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.38)}
+.hero{text-align:center;margin-bottom:20px}
+.icone{width:58px;height:58px;margin:0 auto 12px;border-radius:18px;background:linear-gradient(135deg,#2563eb,#06b6d4);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(37,99,235,.3)}
+.icone svg{width:32px;height:32px}
+.rede{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:4px 11px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:600;max-width:100%;overflow-wrap:anywhere}
+h1{margin:0;font-size:22px;line-height:1.25;letter-spacing:-.4px;color:#0f172a}
+.sub{margin:8px 0 0;color:#64748b;font-size:13px}
+.contas{display:flex;flex-direction:column;gap:10px}
+.conta{position:relative;display:flex;align-items:center;justify-content:center;height:52px;border-radius:12px;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+.conta svg{position:absolute;left:16px;top:15px;width:22px;height:22px}
+.conta:active{transform:scale(.985)}
+.google{background:#fff;border:1px solid #dadce0;color:#3c4043;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.facebook{background:#1877f2;color:#fff;box-shadow:0 6px 14px rgba(24,119,242,.28)}
+.instagram{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;box-shadow:0 6px 14px rgba(204,35,102,.26)}
+.sep{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:#94a3b8;font-size:11px}
+.sep::before,.sep::after{content:"";flex:1;height:1px;background:#e2e8f0}
+.nota{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;color:#64748b;font-size:11.5px;text-align:center}
+.nota svg{width:13px;height:13px;flex:none}
+.rodape{margin:12px 0 0;color:#94a3b8;font-size:11px;text-align:center}
+</style>
+<body>
+<main class="card">
+  <div class="hero">
+    <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 9.5q7.5-7 15 0"/><path d="M7.5 13q4.5-4.2 9 0"/><circle cx="12" cy="17.5" r="1.6" fill="#fff" stroke="none"/></svg></div>
+    <p class="rede">Rede: <b>MinhaRede_2</b></p>
+    <h1>Escolha uma das contas para ter o acesso</h1>
+    <p class="sub">Selecione para liberar o Wi-Fi.</p>
+  </div>
+  <nav class="contas">
+    <a class="conta google" href="/google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continuar com Google</a>
+    <a class="conta facebook" href="/facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.24-1.46 1.49-1.46h1.59V4.46c-.28-.04-1.22-.12-2.32-.12-2.3 0-3.87 1.4-3.87 3.98v2.22H7.9v3h2.5V21h3.1z"/></svg>Continuar com Facebook</a>
+    <a class="conta instagram" href="/instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#fff" stroke="none"/></svg>Continuar com Instagram</a>
+  </nav>
+  <div class="sep">ACESSO SEGURO</div>
+  <p class="nota"><svg viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Ambiente protegido · Wi-Fi Grátis</p>
+  <p class="rodape">Ao continuar, você concorda com os termos de uso.</p>
+</main>
+</body>
+</html>

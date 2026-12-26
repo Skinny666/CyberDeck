@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberDeck — animações de leitura por módulo</title>
+<style>
+  :root{ --bg:#070809; --tx:#e7e3d8; --mu:#8b93a0; }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{ background:radial-gradient(900px 500px at 50% 0%,#101317 0%,var(--bg) 60%); color:var(--tx);
+    min-height:100vh; font:14px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    -webkit-font-smoothing:antialiased; padding:28px 18px 48px; text-align:center; }
+  h1{font-size:18px;margin:0;font-weight:600}
+  .sub{color:var(--mu);margin:7px 0 22px;font-size:12.5px}
+  .grade{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;max-width:1040px;margin:0 auto}
+  .tile{width:230px}
+  .rot{display:flex;align-items:baseline;gap:8px;margin:0 2px 10px}
+  .rot .n{font-size:12px;color:#fff;border:1px solid #30363f;border-radius:6px;padding:1px 8px}
+  .rot b{font-size:13px;font-weight:600}
+  .rot .m{color:var(--mu);font-size:11px;margin-left:auto}
+  .bezel{background:linear-gradient(180deg,#16181d,#0e1013);border:1px solid #23262d;border-radius:16px;
+    padding:12px;box-shadow:0 24px 60px -30px #000,inset 0 1px 0 #ffffff0d}
+  canvas{display:block;width:204px;height:204px;border-radius:7px;image-rendering:pixelated;background:#000}
+  .hint{color:#5b636e;font-size:11px;margin:22px auto 0;max-width:620px;line-height:1.5}
+</style>
+</head>
+<body>
+<h1>CyberDeck · animação de leitura por módulo</h1>
+<p class="sub">Monocromática, estilo pixel, hacker contido (sem neon). Uma por rádio: aprova as 4 ou pede ajuste em alguma.</p>
+<div class="grade" id="grade"></div>
+<p class="hint">NFC = campo pulsando no cartão · IR = feixe indo ao alvo · Wi-Fi = ondas subindo · Bluetooth = salto de frequência entre canais. Posso trocar o ritmo/força de qualquer uma.</p>
+<script>
+const HI=[240,242,244], MID=[140,150,160], DIM=[57,64,73], W=160, H=160, CX=80, CY=80;
+const defs=[
+  ['NFC','Campo RF no cartão', (x,ms)=>{
+    const cw=42,ch=30,lx=CX-cw/2,ly=CY-ch/2;
+    x.fillStyle=`rgb(${MID})`; x.fillRect(lx,ly,cw,2); x.fillRect(lx,ly+ch-2,cw,2); x.fillRect(lx,ly,2,ch); x.fillRect(lx+cw-2,ly,2,ch);
+    x.fillStyle=`rgb(${DIM})`; x.fillRect(CX-7,CY-6,14,12); x.fillStyle=`rgb(${HI})`; x.fillRect(CX-7,CY-6,7,7);
+    for(let k=0;k<3;k++){ const ph=((ms/950+k/3)%1), al=1-ph, w=cw+12+ph*72, h=ch+12+ph*56, ox=CX-w/2, oy=CY-h/2;
+      x.fillStyle=`rgba(${HI},${al*0.8})`;
+      for(let i=0;i<w;i+=6){ x.fillRect(ox+i,oy,2,2); x.fillRect(ox+i,oy+h,2,2); }
+      for(let i=0;i<h;i+=6){ x.fillRect(ox,oy+i,2,2); x.fillRect(ox+w,oy+i,2,2); } }
+  }],
+  ['IR','Feixe até o alvo', (x,ms)=>{
+    x.fillStyle=`rgb(${DIM})`; const tx=120,ty=CY-19; x.fillRect(tx,ty,2,38); x.fillRect(tx+20,ty,2,38); x.fillRect(tx,ty,22,2); x.fillRect(tx,ty+36,22,2);
+    x.fillStyle=`rgb(${MID})`; x.fillRect(16,CY-3,4,6); x.fillStyle=`rgb(${HI})`; x.fillRect(20,CY-6,10,12);
+    for(let p=0;p<4;p++){ const t=((ms/680+p*0.25)%1), px=34+t*82, coneH=3+t*20, al=1-t*0.55;
+      x.fillStyle=`rgba(${HI},${al})`; x.fillRect(Math.round(px),Math.round(CY-coneH/2),2,Math.round(coneH)); }
+  }],
+  ['Wi-Fi','Ondas subindo', (x,ms)=>{
+    const ox=CX, oy=114; x.fillStyle=`rgb(${HI})`; x.fillRect(ox-2,oy-2,4,4);
+    for(let k=0;k<4;k++){ const ph=((ms/820+k/4)%1), r=12+ph*58, al=1-ph;
+      x.fillStyle=`rgba(${HI},${al*0.9})`;
+      for(let a=-2.52;a<-0.62;a+=0.1){ x.fillRect(Math.round(ox+Math.cos(a)*r),Math.round(oy+Math.sin(a)*r),2,2); } }
+  }],
+  ['Bluetooth','Salto de frequência', (x,ms)=>{
+    x.fillStyle=`rgb(${DIM})`; for(let i=0;i<7;i++) x.fillRect(26,40+i*13,108,1);
+    x.fillStyle=`rgb(${MID})`; x.fillRect(20,CY-4,6,9); x.fillRect(134,CY-4,6,9);
+    const step=Math.floor(ms/170);
+    for(let j=0;j<5;j++){ const s=step-j, col=(s%21), x0=28+col*5, lane=((s*5+(s*s)%7)%7), y=40+lane*13, al=1-j/5;
+      x.fillStyle=`rgba(${HI},${al})`; x.fillRect(x0-2,y-3,4,6); }
+  }],
+];
+const grade=document.getElementById('grade'), ctxs=[];
+for(const [n,nome,fn] of defs){
+  const t=document.createElement('div'); t.className='tile';
+  t.innerHTML=`<div class="rot"><span class="n">${n}</span><b>${nome}</b></div><div class="bezel"><canvas width="160" height="160"></canvas></div>`;
+  grade.appendChild(t); ctxs.push([t.querySelector('canvas').getContext('2d'), fn]);
+}
+const t0=performance.now();
+function frame(){ const ms=performance.now()-t0;
+  for(const [cx,fn] of ctxs){ cx.fillStyle='#000'; cx.fillRect(0,0,W,H); fn(cx,ms); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Do Zero ao Milhão</title>
+<meta name="claude:search" content="Protótipo jogável de um jogo de comércio por turnos para a tela de 320x240 do CyberDeck. O jogador começa com R$ 100 e escolhe entre barraca, trailer ou predinho, interpreta notícias, negocia mercadorias, atende fregueses, cumpre missões e vê o negócio crescer. Visual em pixel art, estilo tycoon.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#f2b632;color:#22160a;font:17px/1.5 'Chakra Petch',system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:grid;align-items:center}
+main{max-width:1240px;width:100%;margin:auto;padding:24px 16px 48px;display:grid;gap:28px 44px;grid-template-columns:minmax(0,1fr);align-items:center}
+h1{font-size:clamp(36px,4.6vw,52px);line-height:1.05;margin:0 0 14px}p,ol{margin:0 0 14px;max-width:60ch}ol{padding-left:1.3em}li{margin:4px 0}
+.caixa{background:#232327;border-radius:22px;padding:clamp(10px,2.4vw,26px);box-shadow:inset 0 2px 0 #3d3d44,inset 0 -6px 0 #151518,0 18px 0 -4px #c4861a;width:100%;max-width:760px;margin:auto}
+canvas{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated;background:#0b0b0d;border-radius:4px;outline:6px solid #101013;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.teclas{display:flex;justify-content:center;gap:28px;margin-top:20px}
+button{font:inherit;font-weight:600;color:#fff;width:92px;height:48px;border:0;border-radius:24px;background:#c2283a;box-shadow:0 5px 0 #6d101c;cursor:pointer}button:active{transform:translateY(4px);box-shadow:0 1px 0 #6d101c}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,760px) minmax(300px,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<div class="caixa">
+<canvas id="tela" width="320" height="240" role="img" aria-label="Tela do jogo"></canvas>
+<div class="teclas"><button id="next">NEXT</button><button id="ok">OK</button></div>
+</div>
+<section>
+<h1>Do Zero ao Milhão</h1>
+<ol><li>Escolha: barraca, trailer ou predinho.</li><li>Leia a notícia e pense: quem vai querer o quê amanhã?</li><li>No mercado, toque no caminhão para comprar e na sua prateleira para vender. Segure o dedo para repetir.</li><li>Feche o dia: fregueses passam, os preços mudam, sorvete derrete e flor murcha.</li><li>Gaste o lucro em melhorias. Cada uma aparece na sua rua. Ao crescer, escolha de novo o tipo de negócio.</li></ol>
+<p>Jornal, rádio e vizinho erram, e uns erram mais que outros. Descubra em quem confiar.</p>
+<p>Toque na tela ou use NEXT e OK, como no aparelho. O jogo se salva sozinho neste navegador: pode fechar e continuar depois.</p>
+</section>
+</main>
+<script src="fonte.js"></script>
+<script src="desenho.js"></script>
+<script src="regras.js"></script>
+<script src="arte.js"></script>
+<script src="cena.js"></script>
+<script src="tela.js"></script>
+</body>
+</html>

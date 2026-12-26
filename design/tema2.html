@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberDeck — tema refinado</title>
+<style>
+  :root{
+    --fundo:#0b0b0d;--painel:#161618;--painel2:#1c1c1f;--borda:#2a2a2e;
+    --texto:#f2ede8;--mudo:#8c8c92;--apagado:#55555b;
+    --red:#cf3540;--alert:#ff3b47;--amber:#e0a53a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0f0f11;color:var(--texto);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:18px;
+    padding:26px 16px 60px;background-image:radial-gradient(900px 440px at 50% -12%,#1a1416,#0f0f11 62%)}
+  h1{font-size:15px;letter-spacing:3px;font-weight:600;color:#cdc8c3}
+  h1 b{color:var(--red)}
+  .sub{color:var(--mudo);font-size:12px;max-width:520px;text-align:center;line-height:1.55}
+  .ctl{display:flex;gap:8px;align-items:center}
+  .ctl span{color:var(--mudo);font-size:11px;letter-spacing:1px}
+  button{font-family:inherit;background:#1a1a1d;color:var(--mudo);border:1px solid #2e2e33;
+    padding:6px 12px;font-size:11px;letter-spacing:.5px;cursor:pointer;border-radius:7px}
+  button:hover{color:var(--texto)}
+  button.on{background:var(--texto);color:#111;border-color:var(--texto);font-weight:600}
+  .bezel{background:linear-gradient(#1d1d20,#101012);padding:12px;border-radius:14px;
+    border:1px solid #2b2b30;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+  .scr{width:320px;height:240px;background:var(--fundo);position:relative;overflow:hidden;
+    transform-origin:top left;border:1px solid #1a1a1d}
+  .wrap{width:640px;height:480px}
+  /* header */
+  .hd{position:absolute;top:0;left:0;right:0;height:50px;display:flex;align-items:center;
+    gap:11px;padding:0 13px;border-bottom:1px solid var(--borda)}
+  .mono{width:26px;height:26px;border:1px solid var(--red);border-radius:5px;display:flex;
+    align-items:center;justify-content:center;flex:0 0 auto;position:relative;overflow:hidden}
+  .mono::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--alert);
+    box-shadow:0 0 7px rgba(255,59,71,.8)}
+  .brand{font-size:15px;letter-spacing:5px;font-weight:600}
+  .brand b{color:var(--red);font-weight:600}
+  .bat{margin-left:auto;font-size:11px;color:var(--mudo);letter-spacing:.5px}
+  .bat b{color:var(--texto);font-weight:600}
+  .hdttl{display:flex;flex-direction:column;gap:1px}
+  .hdttl small{font-size:8px;letter-spacing:2px;color:var(--mudo);text-transform:uppercase}
+  .back{color:var(--mudo);font-size:17px;cursor:pointer;line-height:1}
+  .back:hover{color:var(--texto)}
+  /* home grid */
+  .grid{position:absolute;left:10px;right:10px;top:58px;bottom:8px;
+    display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:8px}
+  .t{background:var(--painel);border:1px solid var(--borda);border-radius:6px;position:relative;
+    overflow:hidden;padding:7px 9px 6px 11px;display:flex;flex-direction:column;
+    justify-content:center;gap:3px;cursor:pointer;transition:.12s}
+  .t::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red);opacity:.7}
+  .t:hover{background:var(--painel2);border-color:#3a3a40}
+  .t:hover::before{opacity:1;box-shadow:0 0 8px rgba(207,53,64,.6)}
+  .t svg{width:17px;height:17px;color:var(--texto);opacity:.92}
+  .t .nm{font-size:12px;font-weight:600;letter-spacing:.3px}
+  .t .st{font-size:8.5px;color:var(--mudo);letter-spacing:.3px}
+  /* list */
+  .list{position:absolute;left:0;right:0;top:50px;bottom:0;padding:9px 12px;overflow:hidden}
+  .sec{font-size:8.5px;letter-spacing:2.5px;color:var(--mudo);text-transform:uppercase;
+    display:flex;align-items:center;gap:9px;margin:9px 2px 5px}
+  .sec:first-child{margin-top:0}
+  .sec::after{content:"";flex:1;height:1px;background:var(--borda)}
+  .rw{height:27px;background:var(--painel);border:1px solid var(--borda);border-radius:5px;
+    display:flex;align-items:center;gap:9px;padding:0 10px;margin-bottom:6px;font-size:12px;cursor:pointer;transition:.12s}
+  .rw:hover{background:var(--painel2);border-color:#3a3a40}
+  .rw .ic{color:var(--mudo);display:flex}.rw .ic svg{width:13px;height:13px}
+  .rw.atk{border-left:2px solid var(--alert)}
+  .rw.atk .ic{color:var(--alert)}
+  .rw .l{flex:1;letter-spacing:.2px}
+  .rw .cv{color:var(--apagado);font-size:13px}
+  .foot{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:8.5px;color:var(--apagado);letter-spacing:.5px}
+</style>
+</head>
+<body>
+  <h1>CYBER<b>DECK</b> · tema refinado</h1>
+  <p class="sub">Preto neutro, grafite e texto osso. O vermelho entra só como acento — e o <b style="color:var(--alert)">vermelho vivo</b> fica reservado pra ataque/alerta. Clique nos cartões.</p>
+  <div class="ctl"><span>escala</span>
+    <button data-s="1">1×</button><button data-s="2" class="on">2×</button><button data-s="2.6">2,6×</button>
+  </div>
+  <div class="bezel"><div class="wrap"><div class="scr" id="scr"></div></div></div>
+
+<script>
+const I={
+ wifi:'<path d="M3 8 Q11 -1 19 8"/><path d="M6 11 Q11 5 16 11"/><path d="M9 14 Q11 11 13 14"/><circle cx="11" cy="16.5" r="1.3" fill="currentColor" stroke="none"/>',
+ bt:'<path d="M8 4 L14 9 L8 14 L8 2 L14 17 L8 22"/>',
+ nfc:'<rect x="2.5" y="4.5" width="17" height="13" rx="2"/><path d="M12 8 q4 0 4 3.5"/><path d="M12 6 q6 0 6 5.5"/>',
+ ir:'<rect x="3.5" y="2.5" width="8" height="17" rx="2"/><circle cx="7.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><path d="M15 7 q2.5 4 0 8"/><path d="M18 5 q4.5 6 0 12"/>',
+ usb:'<circle cx="11" cy="4" r="2"/><path d="M11 6 V20"/><path d="M11 14 L6 10 V13"/><path d="M11 11 L16 7"/><rect x="14" y="4.5" width="5" height="4" rx="1"/>',
+ aj:'<circle cx="11" cy="11" r="3.4"/><path d="M11 2 V4.5 M11 17.5 V20 M2 11 H4.5 M17.5 11 H20 M4.6 4.6 L6.4 6.4 M15.6 15.6 L17.4 17.4 M17.4 4.6 L15.6 6.4 M6.4 15.6 L4.6 17.4"/>'
+};
+const sv=k=>`<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const HOME=[['wifi','Wi-Fi','2,4 GHz'],['bt','Bluetooth','BLE 5.0'],['nfc','NFC','13,56 MHz'],
+            ['ir','IR','infravermelho'],['usb','USB','pendrive'],['aj','Ajustes','sistema']];
+const NFC={t:'NFC',sub:'Ataques NFC',secs:[
+  {h:'Ler',items:[['nfc','Ler cartão'],['nfc','Ler MIFARE Classic'],['nfc','Ler NTAG / NDEF']]},
+  {h:'Escrever',items:[['nfc','Emular cartão'],['nfc','Gravar NTAG'],['nfc','Gravar UID Gen1a']]},
+  {h:'Avançado',items:[['nfc','Darkside: achar chaves',1],['nfc','Cartões salvos (clonar)']]},
+]};
+const scr=document.getElementById('scr');
+function home(){
+  scr.innerHTML=`<div class="hd"><div class="mono"></div>
+    <div class="brand">CYBER<b>DECK</b></div><div class="bat"><b>82%</b></div></div>
+    <div class="grid">`+HOME.map(([k,n,s])=>`
+      <div class="t" onclick="${k==='nfc'?'list()':''}"><span>${sv(k)}</span>
+        <div class="nm">${n}</div><div class="st">${s}</div></div>`).join('')+`</div>`;
+}
+function list(){
+  let h=`<div class="hd"><span class="back" onclick="home()">‹</span>
+    <div class="mono"></div><div class="hdttl"><small>${NFC.sub}</small>
+    <div class="brand" style="font-size:13px;letter-spacing:3px">${NFC.t}</div></div></div><div class="list">`;
+  NFC.secs.forEach(se=>{h+=`<div class="sec">${se.h}</div>`;
+    se.items.forEach(([ic,l,atk])=>h+=`<div class="rw ${atk?'atk':''}">
+      <span class="ic">${sv(ic)}</span><span class="l">${l}</span><span class="cv">›</span></div>`);});
+  h+=`<div class="foot">● leitura   ● ataque</div></div>`;
+  scr.innerHTML=h;
+}
+let scale=2;
+function ap(){scr.style.transform=`scale(${scale})`;scr.parentElement.style.width=(320*scale)+'px';scr.parentElement.style.height=(240*scale)+'px';}
+document.querySelectorAll('.ctl button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.ctl button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  scale=parseFloat(b.dataset.s);ap();});
+home();ap();
+</script>
+</body>
+</html>

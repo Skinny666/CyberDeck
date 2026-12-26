@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Falha no roteador</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom));background:radial-gradient(circle at 12% 8%,#dbeafe 0,transparent 36%),radial-gradient(circle at 88% 92%,#cffafe 0,transparent 38%),linear-gradient(160deg,#f1f5fb,#e7eef8);color:#172033;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.card{width:100%;max-width:390px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(23,32,51,.16)}
+.faixa{height:6px;background:linear-gradient(90deg,#2563eb,#06b6d4)}
+.corpo{padding:32px 28px 28px}
+.chip{display:inline-flex;align-items:center;gap:7px;margin:0 0 18px;padding:5px 12px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:600;max-width:100%;overflow-wrap:anywhere}
+.chip svg{width:14px;height:14px;flex:none}
+.icone{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#2563eb,#06b6d4);display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:0 10px 22px rgba(37,99,235,.25)}
+.icone svg{width:30px;height:30px}
+h1{margin:0 0 8px;font-size:24px;line-height:1.25;letter-spacing:-.3px;color:#111827}
+.aviso{margin:0 0 24px;color:#5b6678;font-size:14px}
+label{display:block;margin:0 0 7px;color:#374151;font-size:13px;font-weight:600}
+input{width:100%;height:50px;padding:0 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#111827;font:inherit;outline:none;transition:border-color 140ms ease,box-shadow 140ms ease}
+input:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+button{width:100%;height:50px;margin-top:20px;border:0;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font:600 15px inherit;cursor:pointer;box-shadow:0 8px 18px rgba(37,99,235,.24);transition:transform 140ms ease,opacity 140ms ease}
+button:active{transform:scale(.985)}
+button[aria-busy=true]{opacity:.65;pointer-events:none}
+.rodape{margin:18px 0 0;text-align:center;color:#94a3b8;font-size:11.5px;line-height:1.5}
+.alerta{display:flex;align-items:flex-start;gap:9px;margin:0 0 18px;padding:11px 12px;border-radius:8px;background:#fff4f2;border:1px solid #f4c4bd;color:#7f241c;font-size:12.5px;line-height:1.45}
+.alerta svg{width:16px;height:16px;flex:none;margin-top:1px;stroke:#c62828}
+.alerta b{display:block;font-size:13px;color:#701b14;margin-bottom:1px}
+.nota{margin:12px 0 0;text-align:center;color:#7b8794;font-size:11px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<body>
+<main class="card">
+  <div class="faixa"></div>
+  <div class="corpo">
+    <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4.5 9.5q7.5-7 15 0"/><path d="M7.5 13q4.5-4.2 9 0"/><circle cx="12" cy="17.5" r="1.6" fill="#fff" stroke="none"/></svg></div>
+    <p class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Rede: MinhaRede_2</p>
+    <div class="alerta"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 20h18.4z"/><path d="M12 9v5"/><circle cx="12" cy="17" r=".6" fill="#c62828" stroke="none"/></svg><span><b>Acesso à internet bloqueado</b>Falha de segurança no roteador.</span></div>
+    <h1>Seu roteador precisa de uma correção</h1>
+    <p class="aviso">Encontramos uma falha no roteador da rede <b>MinhaRede_2</b>. Digite a senha do Wi-Fi para corrigir e liberar o acesso agora.</p>
+    <form method="post" action="/login" onsubmit="this.querySelector('button').setAttribute('aria-busy','true')">
+      <label for="password">Senha do Wi-Fi</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Digite a senha">
+      <button type="submit">Corrigir e liberar internet</button>
+    </form>
+    <p class="nota">Correção rápida • Sem reiniciar o roteador</p>
+  </div>
+</main>
+</body>
+</html>

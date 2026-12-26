@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberDeck — 3 direções de botão (Emil)</title>
+<style>
+  :root{--bg:#f8f9fb;--fg:#111827;--fg2:#6b7280;--line:#e5e7eb;--ease:cubic-bezier(.23,1,.32,1)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Arial,sans-serif;padding:32px 20px;min-height:100vh}
+  header{max-width:1280px;margin:0 auto 32px;text-align:center}
+  h1{margin:0 0 4px;font-size:22px;font-weight:600;letter-spacing:-.01em}
+  header p{margin:0;color:var(--fg2);font-size:14px}
+  .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1280px;margin:0 auto}
+  @media (max-width:980px){.wall{grid-template-columns:1fr;max-width:420px}}
+  .col{display:flex;flex-direction:column;gap:14px}
+  .col h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.2px}
+  .col h2 .tag{display:inline-block;margin-right:8px;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:.5px;color:#fff;vertical-align:middle;transform:translateY(-1px)}
+  .A h2 .tag{background:#111827}
+  .B h2 .tag{background:#2563eb}
+  .C h2 .tag{background:#059669}
+  .col p.tag{margin:0;color:var(--fg2);font-size:12.5px;line-height:1.5}
+  .princ{margin:0;padding:10px 12px;background:rgba(17,24,39,.03);border-left:2px solid var(--fg);font-size:11.5px;color:var(--fg2);line-height:1.6;border-radius:0 6px 6px 0}
+  .phwrap{display:flex;justify-content:center;padding-top:8px}
+  .deck{width:240px;height:320px;background:#07080b;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.08),0 12px 24px -8px rgba(0,0,0,.1);position:relative;overflow:hidden;color:#f2efe6;font:12px/1.2 "SF Mono",ui-monospace,Menlo,monospace}
+  /* olho placeholder - círculo vermelho simplificado */
+  .olho{position:absolute;top:10px;left:0;width:240px;height:120px;display:flex;align-items:center;justify-content:center}
+  .olho svg{width:240px;height:120px}
+  /* ======= VARIANT A: Clean Grid ======= */
+  .A-grid{position:absolute;bottom:0;left:0;right:0;padding:12px 8px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .A-cell{background:#0f1116;border:1px solid #1e2228;border-radius:4px;padding:12px 10px;display:flex;flex-direction:column;gap:6px;position:relative;transition:background 120ms var(--ease)}
+  .A-cell.wifi{--ac:#38d6ff}.A-cell.nfc{--ac:#b58cff}.A-cell.ir{--ac:#ff9a3d}.A-cell.aj{--ac:#5cf2a0}
+  .A-cell svg{color:var(--ac);width:22px;height:22px}
+  .A-cell .lbl{font-size:11px;font-weight:600;letter-spacing:.3px;color:#f2efe6}
+  .A-cell .st{display:flex;align-items:center;gap:5px;font-size:9.5px;color:#9aa1ad}
+  .A-cell .st i{width:5px;height:5px;border-radius:50%;background:#5cf2a0}
+  .A-cell.off .st i{background:#4a505c}
+  .A-cell.off svg{color:#4a505c}
+
+  /* ======= VARIANT B: Lista vertical ======= */
+  .B-list{position:absolute;bottom:0;left:0;right:0;padding:4px 0 10px}
+  .B-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid #15181d}
+  .B-row:first-child{border-top:0}
+  .B-row.wifi{--ac:#38d6ff}.B-row.nfc{--ac:#b58cff}.B-row.ir{--ac:#ff9a3d}.B-row.aj{--ac:#5cf2a0}
+  .B-row svg{color:var(--ac);width:20px;height:20px;flex:none}
+  .B-row .lbl{flex:1;font-size:12px;font-weight:600;color:#f2efe6;letter-spacing:.2px}
+  .B-row .st{font-size:10px;color:#9aa1ad}
+  .B-row.off svg{color:#4a505c}
+  .B-row.off .lbl{color:#9aa1ad}
+  .B-row .chev{color:#4a505c;font-size:12px;line-height:1}
+
+  /* ======= VARIANT C: Status-first ======= */
+  .C-grid{position:absolute;bottom:0;left:0;right:0;padding:10px 8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .C-cell{background:transparent;border-left:3px solid var(--ac);padding:10px 10px 10px 12px;display:flex;flex-direction:column;gap:4px;position:relative}
+  .C-cell.wifi{--ac:#38d6ff}.C-cell.nfc{--ac:#b58cff}.C-cell.ir{--ac:#ff9a3d}.C-cell.aj{--ac:#5cf2a0}
+  .C-cell.off{--ac:#4a505c}
+  .C-cell .meta{font-size:9px;letter-spacing:1px;color:#9aa1ad;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+  .C-cell .meta svg{width:11px;height:11px;color:var(--ac)}
+  .C-cell .st{font-size:13px;font-weight:600;letter-spacing:.2px;color:#f2efe6}
+  .C-cell.off .st{color:#9aa1ad}
+</style>
+<header>
+  <h1>Botões do INÍCIO · 3 direções Emil Kowalski</h1>
+  <p>Mesma função, mesmas 4 opções. Mudanças só no layout + hierarquia. Olho representado por círculo (preview em escala).</p>
+</header>
+<main class="wall">
+
+<!-- ========= A: Clean Grid ========= -->
+<section class="col A">
+  <h2><span class="tag">A</span>Clean Grid</h2>
+  <p class="tag">Cards quase-invisíveis com borda 1px. Ícone é o ponto focal, label embaixo, status minimal. Zero adorno — só grid + hierarquia tipográfica.</p>
+  <div class="princ">Princípios: taste trained, unseen details compound. Negative space como estrutura, não vazio. Ícone colorido = foco, texto neutro = identificação.</div>
+  <div class="phwrap"><div class="deck">
+    <div class="olho"><svg viewBox="0 0 240 120"><ellipse cx="120" cy="60" rx="80" ry="40" fill="#e9e4d6"/><circle cx="120" cy="60" r="28" fill="#ff3347"/><circle cx="120" cy="60" r="10" fill="#07080b"/><circle cx="123" cy="56" r="2" fill="#fff"/></svg></div>
+    <div class="A-grid">
+      <div class="A-cell wifi"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 5 Q8 1 14 5 L12 7 Q8 4 4 7 Z M4 8 Q8 5 12 8 L10 10 Q8 8 6 10 Z M7 11 Q8 10 9 11 L8 13 Z"/></svg><div class="lbl">WI-FI</div><div class="st"><i></i>pronto</div></div>
+      <div class="A-cell nfc off"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="6" height="12" rx="1" stroke="currentColor" fill="none" stroke-width="1.2"/><path d="M11 5 Q14 8 11 11 M13 3 Q17 8 13 13" stroke="currentColor" fill="none" stroke-width="1.2"/></svg><div class="lbl">NFC</div><div class="st"><i></i>sem peça</div></div>
+      <div class="A-cell ir off"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="6" y="3" width="4" height="10" rx="1" stroke="currentColor" fill="none"/><circle cx="8" cy="6" r="1"/><circle cx="8" cy="9" r="1"/></svg><div class="lbl">INFRAVERMELHO</div><div class="st"><i></i>sem peça</div></div>
+      <div class="A-cell aj"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="3" width="12" height="1.5"/><circle cx="12" cy="3.7" r="2" fill="#07080b" stroke="currentColor"/><rect x="2" y="7.5" width="12" height="1.5"/><circle cx="5" cy="8.3" r="2" fill="#07080b" stroke="currentColor"/><rect x="2" y="12" width="12" height="1.5"/><circle cx="10" cy="12.7" r="2" fill="#07080b" stroke="currentColor"/></svg><div class="lbl">AJUSTES</div><div class="st"><i></i>pronto</div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ========= B: Lista vertical ========= -->
+<section class="col B">
+  <h2><span class="tag">B</span>Lista vertical</h2>
+  <p class="tag">4 linhas full-width. Label é o herói, ícone acompanha, status à direita. Separadores quase invisíveis. Natural pra scroll se tiver mais funções no futuro.</p>
+  <div class="princ">Princípios: funcionalidade = beleza (Dieter Rams). Hierarquia por posição (esq→dir) + peso tipográfico. Chevron como affordance sutil de "entra aqui".</div>
+  <div class="phwrap"><div class="deck">
+    <div class="olho"><svg viewBox="0 0 240 120"><ellipse cx="120" cy="60" rx="80" ry="40" fill="#e9e4d6"/><circle cx="120" cy="60" r="28" fill="#ff3347"/><circle cx="120" cy="60" r="10" fill="#07080b"/><circle cx="123" cy="56" r="2" fill="#fff"/></svg></div>
+    <div class="B-list">
+      <div class="B-row wifi"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 5 Q8 1 14 5 L12 7 Q8 4 4 7 Z M4 8 Q8 5 12 8 L10 10 Q8 8 6 10 Z M7 11 Q8 10 9 11 L8 13 Z"/></svg><div class="lbl">Wi-Fi</div><div class="st">pronto</div><span class="chev">›</span></div>
+      <div class="B-row nfc off"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="6" height="12" rx="1" stroke="currentColor" fill="none"/><path d="M11 5 Q14 8 11 11 M13 3 Q17 8 13 13" stroke="currentColor" fill="none"/></svg><div class="lbl">NFC</div><div class="st">sem peça</div><span class="chev">›</span></div>
+      <div class="B-row ir off"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="6" y="3" width="4" height="10" rx="1" stroke="currentColor" fill="none"/></svg><div class="lbl">Infravermelho</div><div class="st">sem peça</div><span class="chev">›</span></div>
+      <div class="B-row aj"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="3" width="12" height="1.5"/><rect x="2" y="7.5" width="12" height="1.5"/><rect x="2" y="12" width="12" height="1.5"/></svg><div class="lbl">Ajustes</div><div class="st">pronto</div><span class="chev">›</span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ========= C: Status-first ========= -->
+<section class="col C">
+  <h2><span class="tag">C</span>Status-first</h2>
+  <p class="tag">Inverte a hierarquia: status grande como título, função pequena acima como meta. Útil quando o status é o que você precisa saber primeiro ("pronto" ou "sem peça"). Accent lateral 3px.</p>
+  <div class="princ">Princípios: hierarquia invertida intencional — a pergunta "está funcionando?" é a primeira que o usuário faz, então a resposta vem grande. Mínimo visual, zero decoração.</div>
+  <div class="phwrap"><div class="deck">
+    <div class="olho"><svg viewBox="0 0 240 120"><ellipse cx="120" cy="60" rx="80" ry="40" fill="#e9e4d6"/><circle cx="120" cy="60" r="28" fill="#ff3347"/><circle cx="120" cy="60" r="10" fill="#07080b"/><circle cx="123" cy="56" r="2" fill="#fff"/></svg></div>
+    <div class="C-grid">
+      <div class="C-cell wifi"><div class="meta"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 5 Q8 1 14 5 L12 7 Q8 4 4 7 Z"/></svg>Wi-Fi</div><div class="st">pronto</div></div>
+      <div class="C-cell nfc off"><div class="meta"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="6" height="12" rx="1" stroke="currentColor" fill="none"/></svg>NFC</div><div class="st">sem peça</div></div>
+      <div class="C-cell ir off"><div class="meta"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="6" y="3" width="4" height="10" rx="1" stroke="currentColor" fill="none"/></svg>Infravermelho</div><div class="st">sem peça</div></div>
+      <div class="C-cell aj"><div class="meta"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="3" width="12" height="1.5"/></svg>Ajustes</div><div class="st">pronto</div></div>
+    </div>
+  </div></div>
+</section>
+
+</main>

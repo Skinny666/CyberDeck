@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyberdeck DIY — modelo 3D técnico</title>
+<style>
+  :root{
+    --ease-out: cubic-bezier(.23,1,.32,1);
+    --ease-in-out: cubic-bezier(.77,0,.175,1);
+    --bg: #fafbfc;
+    --panel: rgba(255,255,255,.78);
+    --line: rgba(17,24,39,.10);
+    --line-strong: rgba(37,99,235,.42);
+    --fg: #1f2937;
+    --fg-dim: #6b7280;
+    --accent: #2563eb;
+    --radius: 8px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
+  body{
+    font:11px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,sans-serif;
+    color:var(--fg);
+    -webkit-font-smoothing:antialiased;
+  }
+  canvas{display:block;position:fixed;inset:0}
+  .panel{
+    position:fixed;
+    background:var(--panel);
+    backdrop-filter:blur(12px) saturate(140%);
+    -webkit-backdrop-filter:blur(12px) saturate(140%);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:0 2px 10px rgba(17,24,39,.07), 0 0 0 .5px rgba(17,24,39,.04);
+    user-select:none;
+  }
+  /* ---- título ---- */
+  #title{top:10px;left:10px;padding:7px 10px;max-width:none}
+  #title h1{margin:0;font-size:11px;letter-spacing:.1px;font-weight:600;color:#111827;display:inline}
+  #title p{margin:5px 0 0;font-size:11px;color:var(--fg-dim)}
+  #title .dims{display:inline-flex;gap:4px;margin-left:8px;vertical-align:1px}
+  .chip{
+    font:10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+    padding:2px 5px;border-radius:4px;
+    background:rgba(37,99,235,.07);border:1px solid var(--line);color:#2f5fa8;
+  }
+  /* ---- painel direito ---- */
+  #ctl{top:10px;right:10px;width:172px;padding:7px;max-height:calc(100vh - 20px);overflow:auto;overscroll-behavior:contain}
+  #ctl::-webkit-scrollbar{width:8px}
+  #ctl::-webkit-scrollbar-thumb{background:rgba(17,24,39,.18);border-radius:8px}
+  .sec{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:var(--fg-dim);margin:2px 4px 5px}
+  .sec:not(:first-child){margin-top:10px;padding-top:8px;border-top:1px solid rgba(17,24,39,.08)}
+  .row{
+    display:flex;align-items:center;gap:8px;
+    padding:3px 5px;border-radius:6px;cursor:pointer;
+    transition:background 140ms var(--ease-out), transform 140ms var(--ease-out);
+  }
+  .row:active{transform:scale(.985)}
+  @media (hover:hover) and (pointer:fine){ .row:hover{background:rgba(37,99,235,.07)} }
+  .row input{position:absolute;opacity:0;pointer-events:none}
+  .box{
+    width:12px;height:12px;flex:0 0 12px;border-radius:3px;
+    border:1px solid rgba(17,24,39,.22);background:#fff;
+    display:grid;place-items:center;
+    transition:background 140ms var(--ease-out), border-color 140ms var(--ease-out);
+  }
+    .box svg{width:9px;height:9px;opacity:0;transform:scale(.6);
+    transition:opacity 140ms var(--ease-out), transform 160ms var(--ease-out)}
+  .row input:checked + .box{background:var(--accent);border-color:var(--accent)}
+  .row input:checked + .box svg{opacity:1;transform:scale(1)}
+  .row input:focus-visible + .box{outline:2px solid var(--accent);outline-offset:2px}
+  .row .sw{width:8px;height:8px;border-radius:2px;flex:0 0 8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+  .row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* ---- slider ---- */
+  .slider{padding:2px 6px 8px}
+  .slider .lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .slider .val{font:10px/1 ui-monospace,Menlo,monospace;color:var(--accent)}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:3px;border-radius:3px;
+    background:linear-gradient(90deg,var(--accent) var(--p,0%),rgba(17,24,39,.14) var(--p,0%));
+    outline:none;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+    background:#fff;border:2px solid var(--accent);cursor:grab;
+    transition:transform 140ms var(--ease-out);
+  }
+  input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18);cursor:grabbing}
+  input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
+  /* ---- botões ---- */
+  .views{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:0 4px}
+  button.v{
+    font:10px/1 inherit;color:var(--fg);
+    background:rgba(17,24,39,.03);border:1px solid rgba(17,24,39,.12);
+    border-radius:6px;padding:5px 4px;cursor:pointer;
+    transition:transform 140ms var(--ease-out), background 140ms var(--ease-out), border-color 140ms var(--ease-out);
+  }
+  @media (hover:hover) and (pointer:fine){ button.v:hover{background:rgba(37,99,235,.08);border-color:var(--line-strong)} }
+  button.v:active{transform:scale(.97)}
+  button.v:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  button.v.wide{grid-column:1/-1}
+  /* ---- legenda ---- */
+  #legend{display:none;left:14px;bottom:14px;padding:9px 11px;gap:12px;flex-wrap:wrap;max-width:min(560px,calc(100vw - 260px))}
+  #legend div{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--fg-dim);white-space:nowrap}
+  #legend i{width:9px;height:9px;border-radius:3px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+  /* ---- hover label ---- */
+  #hint{
+    position:fixed;pointer-events:none;z-index:9;
+    padding:4px 8px;border-radius:6px;font-size:11px;
+    background:rgba(255,255,255,.95);border:1px solid var(--line);color:#111827;box-shadow:0 2px 8px rgba(17,24,39,.10);
+    opacity:0;transform:translate(-50%,-140%) scale(.96);
+    transition:opacity 125ms var(--ease-out), transform 125ms var(--ease-out);
+    white-space:nowrap;
+  }
+  #hint.on{opacity:1;transform:translate(-50%,-150%) scale(1)}
+  /* ---- popup da peça ---- */
+  #pop{
+    left:50%;bottom:76px;transform:translate(-50%,8px) scale(.97);transform-origin:50% 100%;
+    padding:11px 13px;min-width:210px;opacity:0;pointer-events:none;
+    transition:opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+  }
+  #pop.on{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
+  #pop .k{font-size:10px;letter-spacing:.9px;text-transform:uppercase;color:var(--fg-dim)}
+  #pop .n{font-size:13px;font-weight:600;color:#111827;margin:3px 0 6px}
+  #pop .d{font:11px/1.5 ui-monospace,Menlo,monospace;color:var(--fg-dim)}
+  #pop .x{
+    position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:5px;
+    display:grid;place-items:center;cursor:pointer;color:var(--fg-dim);
+    background:transparent;border:0;font-size:13px;line-height:1;
+    transition:transform 140ms var(--ease-out), color 140ms var(--ease-out);
+  }
+  #pop .x:active{transform:scale(.9)}
+  #pop .x:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (hover:hover) and (pointer:fine){ #pop .x:hover{color:#111827} }
+  #loading{
+    position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:20;
+    color:var(--fg-dim);font-size:12px;letter-spacing:.4px;
+    transition:opacity 260ms var(--ease-out);
+  }
+  #loading.off{opacity:0;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){
+    /* zera movimento e animação em tudo, mas preserva fades de opacity em elementos-chave */
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    #hint{transition:opacity 125ms var(--ease-out)!important}
+    #pop{transition:opacity 180ms var(--ease-out)!important}
+    #loading{transition:opacity 260ms var(--ease-out)!important}
+  }
+  @media (max-width:760px){
+    #ctl{width:184px}
+    #legend{display:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="title" class="panel">
+  <h1>Cyberdeck ESP32-S3</h1>
+  <span class="dims"><span class="chip">PB-114 · 148 × 97 × 55</span><span class="chip">1:1 mm</span></span>
+</div>
+
+<div id="ctl" class="panel">
+  <div class="sec">Peças</div>
+  <div id="toggles"></div>
+
+  <div class="sec">Montagem</div>
+  <div class="slider">
+    <div class="lab"><span>Vista explodida</span><span class="val" id="expv">0%</span></div>
+    <input id="exp" type="range" min="0" max="100" value="0" step="1">
+  </div>
+  <div id="modes"></div>
+
+  <div class="sec">Vistas</div>
+  <div class="views">
+    <button class="v" data-view="iso">Isométrica</button>
+    <button class="v" data-view="top">Topo</button>
+    <button class="v" data-view="front">Frente</button>
+    <button class="v" data-view="side">Lateral</button>
+    <button class="v wide" data-view="reset">Reset</button>
+  </div>
+</div>
+
+<div id="legend" class="panel"></div>
+<div id="hint"></div>
+<div id="pop" class="panel">
+  <button class="x" id="popx" aria-label="Fechar">×</button>
+  <div class="k">Peça selecionada</div>
+  <div class="n" id="popn">—</div>
+  <div class="d" id="popd">—</div>
+</div>
+<div id="loading">montando o modelo…</div>
+
+<script type="importmap">
+{"imports":{
+  "three":"https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+/* ============================================================
+   HELPERS compartilhados (usados pelos módulos de peças)
+   1 unidade = 1 mm · Y para cima
+   ============================================================ */
+const PXMM = 10;
+const _texCache = new Map();
+
+function mk(geo, mat){
+  const m = new THREE.Mesh(geo, mat);
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+function rbox(w,h,d,r=0.6,seg=2){
+  const rr = Math.max(0.01, Math.min(r, Math.min(w,h,d)/2 - 0.001));
+  return new RoundedBoxGeometry(w,h,d,seg,rr);
+}
+function cyl(r,h,seg=24){ return new THREE.CylinderGeometry(r,r,h,seg); }
+function hex(r,h){ const g = new THREE.CylinderGeometry(r,r,h,6); return g; }
+function curveOf(pts){
+  const v = pts.map(p => Array.isArray(p) ? new THREE.Vector3(p[0],p[1],p[2]) : p);
+  return new THREE.CatmullRomCurve3(v);
+}
+function tube(pts, radius, seg=64){
+  return new THREE.TubeGeometry(curveOf(pts), seg, radius, 10, false);
+}
+/* comprimento real do condutor, medido na propria curva do modelo */
+function mmDe(pts){ return Math.round(curveOf(pts).getLength()) + ' mm'; }
+/* cabo CHATO: secao retangular arredondada extrudada ao longo do trajeto */
+function flatTube(pts, w, t, steps){
+  const hw = w/2, ht = t/2, r = Math.min(ht, 0.4);
+  const s = new THREE.Shape();
+  s.moveTo(-hw + r, -ht);
+  s.lineTo(hw - r, -ht);  s.quadraticCurveTo(hw, -ht, hw, -ht + r);
+  s.lineTo(hw, ht - r);   s.quadraticCurveTo(hw, ht, hw - r, ht);
+  s.lineTo(-hw + r, ht);  s.quadraticCurveTo(-hw, ht, -hw, ht - r);
+  s.lineTo(-hw, -ht + r); s.quadraticCurveTo(-hw, -ht, -hw + r, -ht);
+  return new THREE.ExtrudeGeometry(s, {
+    extrudePath: curveOf(pts), steps: steps || 160, bevelEnabled: false
+  });
+}
+function canvasTex(wmm, hmm, draw, key){
+  if (key && _texCache.has(key)) return _texCache.get(key);
+  const W = Math.max(8, Math.round(wmm*PXMM)), H = Math.max(8, Math.round(hmm*PXMM));
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  try { draw(ctx, W, H); } catch(e){ console.warn('canvasTex', e); }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  if (key) _texCache.set(key, t);
+  return t;
+}
+const _matCache = new Map();
+function pm(key, params){
+  if(!_matCache.has(key)) _matCache.set(key, new THREE.MeshPhysicalMaterial(params));
+  return _matCache.get(key);
+}
+const MAT = {
+  plastic:(c,r=0.6)=>pm('pl'+c+r,{color:c,roughness:r,metalness:0.0,clearcoat:0.18,clearcoatRoughness:0.65}),
+  pcb:(c,tex=null)=> tex
+      ? new THREE.MeshPhysicalMaterial({map:tex,roughness:0.6,metalness:0.08,clearcoat:0.4,clearcoatRoughness:0.42})
+      : pm('pcb'+c,{color:c,roughness:0.68,metalness:0.04,clearcoat:0.35,clearcoatRoughness:0.5}),
+  metal:(c,r=0.25)=>pm('mt'+c+r,{color:c,roughness:r,metalness:0.95}),
+  gold:()=>pm('gold',{color:0xd6b163,roughness:0.26,metalness:1.0}),
+  gloss:(c,opts)=> opts
+      ? new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:0.05,metalness:0.1,clearcoat:1,clearcoatRoughness:0.03},opts))
+      : pm('gl'+c,{color:c,roughness:0.05,metalness:0.1,clearcoat:1,clearcoatRoughness:0.03}),
+  rubber:(c)=>pm('rb'+c,{color:c,roughness:0.88,metalness:0.0}),
+  emis:(c,i=1)=>pm('em'+c+i,{color:c,emissive:c,emissiveIntensity:i,roughness:0.45,metalness:0.0}),
+};
+function header(cols, rows=1, opts={}){
+  const o = Object.assign({male:true,pinH:8,pitch:2.54,blockH:2.5,color:0x14161b}, opts);
+  const g = new THREE.Group();
+  const w = cols*o.pitch, d = rows*o.pitch;
+  const block = mk(rbox(w,o.blockH,d,0.22), MAT.plastic(o.color,0.55));
+  block.position.y = o.blockH/2; g.add(block);
+  for(let i=0;i<cols;i++) for(let j=0;j<rows;j++){
+    const x=(i-(cols-1)/2)*o.pitch, z=(j-(rows-1)/2)*o.pitch;
+    if(o.male){
+      const pin = mk(new THREE.BoxGeometry(0.64,o.pinH,0.64), MAT.gold());
+      pin.position.set(x, o.blockH + o.pinH/2 - 0.4, z);
+      g.add(pin);
+      const tail = mk(new THREE.BoxGeometry(0.64,3.2,0.64), MAT.gold());
+      tail.position.set(x,-1.4,z); g.add(tail);
+    } else {
+      const hole = mk(new THREE.BoxGeometry(1.5,0.9,1.5), MAT.plastic(0x05070a,0.9));
+      hole.position.set(x,o.blockH-0.4,z); g.add(hole);
+      const pin = mk(new THREE.BoxGeometry(0.6,1.2,0.6), MAT.gold());
+      pin.position.set(x,o.blockH-1.2,z); g.add(pin);
+    }
+  }
+  return g;
+}
+/* registro de peças para hover/click/legenda */
+const PARTS = [];
+function reg(obj, nome, dims, cor){
+  obj.userData.part = {name:nome, dims:dims||'', color:cor||null};
+  PARTS.push(obj);
+  return obj;
+}
